@@ -1,0 +1,15 @@
+{
+  "cookbook": "cb-01",
+  "placeholder": true,
+  "note": "PLACEHOLDER FIXTURE. Shows the replay format only. No model was called; values are illustrative and are not results. Replaced by a captured run record (REQ-CHS-091) after the first measured run.",
+  "steps": [
+    { "stage": "load", "text": "sample.jsonl: 3 records (placeholder)" },
+    { "stage": "call", "text": "fb-0001 → gpt-oss-120b (no call made in this fixture)" },
+    { "stage": "validate", "text": "fb-0001 schema ok: topic, sentiment, priority, summary, suggested_action" },
+    { "stage": "call", "text": "fb-0002 → gpt-oss-120b (no call made in this fixture)" },
+    { "stage": "repair", "text": "fb-0002 schema failed once, repaired on retry" },
+    { "stage": "call", "text": "fb-0003 → gpt-oss-120b (no call made in this fixture)" },
+    { "stage": "route", "text": "fb-0003 confidence below 0.70 → exceptions.jsonl" },
+    { "stage": "report", "text": "results.jsonl, exceptions.jsonl, eval report, cost report written" }
+  ]
+}
