@@ -2,9 +2,18 @@
 // Public copy shows position name and role. Executors (which agent fills a position)
 // are swappable and not shown on the public page.
 
-// Avatars: put PNGs in public/team/<name>.png and list them in `avatars` below.
+// Avatars: images in public/team/<name>.webp (320 px, from the Argus avatar pack), and list them in `avatars` below.
 // A position without one shows its initial.
-export const avatars = {};
+export const avatars = {
+  janus: 'team/janus.webp',
+  mercury: 'team/mercury.webp',
+  minerva: 'team/minerva.webp',
+  vulcan: 'team/vulcan.webp',
+  veritas: 'team/veritas.webp',
+  saga: 'team/saga.webp',
+  atlas: 'team/atlas.webp',
+  mentor: 'team/mentor.webp',
+};
 
 export const principal = {
   name: 'Principal',
