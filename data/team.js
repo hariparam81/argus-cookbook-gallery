@@ -2,6 +2,10 @@
 // Public copy shows position name and role. Executors (which agent fills a position)
 // are swappable and not shown on the public page.
 
+// Avatars: put PNGs in public/team/<name>.png and list them in `avatars` below.
+// A position without one shows its initial.
+export const avatars = {};
+
 export const principal = {
   name: 'Principal',
   role: 'Owner (human)',
@@ -78,3 +82,5 @@ export const principles = [
 ];
 
 export const chain = ['Janus', 'Mercury', 'Minerva', 'Vulcan', 'Veritas', 'Saga', 'Atlas'];
+
+for (const p of [principal, ...team]) p.avatar = avatars[p.name.toLowerCase()] || null;

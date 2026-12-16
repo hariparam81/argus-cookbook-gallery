@@ -8,7 +8,9 @@ const R = '';
 function Person({ p }) {
   return (
     <div className={`person${p.human ? ' human' : ''}`}>
-      <div className="avatar" aria-hidden="true">{p.name[0]}</div>
+      {p.avatar
+        ? <img className="avatar photo" src={p.avatar} alt={`${p.name}, ${p.role}`} width="72" height="72" loading="lazy" />
+        : <div className="avatar" aria-hidden="true">{p.name[0]}</div>}
       <div><h3>{p.name}</h3><span className="role">{p.role}</span></div>
       <p>{p.does}</p>
       <span className="checked">{p.checkedBy}</span>
