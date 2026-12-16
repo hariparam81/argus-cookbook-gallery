@@ -18,7 +18,7 @@ Nothing here is switched on before the Principal's G4 go.
 7. **Apex redirect.** GitHub Pages does not redirect harishparam.com to a subdomain. Use either
    - URL forwarding at the registrar (harishparam.com and www to https://argus.harishparam.com, 301), or
    - a separate `hariparam81.github.io` repo on the apex domain whose page redirects to argus.harishparam.com.
-8. **Before publishing:** set `site.preview = false`, set `site.bookCallUrl`, remove the `robots` noindex in `app/layout.js`, confirm NeoCloudz sign-off on brand use (REQ-GAL-009) and NeoCloudz confirmation or replacement of the provisional rates (PRD §9 3a).
+8. **Before publishing:** set `site.preview = false`, set `site.bookCallUrl`, remove the `robots` noindex in `app/layout.js`, confirm NeoCloudz sign-off on brand use (REQ-GAL-009) and confirmed NeoCloudz rates in `data/pricing.js`.
 
 ## Until then
 

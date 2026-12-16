@@ -17,7 +17,7 @@ Status: **private preview, not published.** Publishing is the Principal's action
 |---|---|
 | `app/globals.css` | Obsidian Copper design tokens (REQ-GAL-010). A palette change is a token edit. |
 | `data/cookbooks.js` | The eight cookbooks. `measured` is `null` until a run record exists; the card then shows "Recorded runs pending". |
-| `data/pricing.js` | Pricing snapshot. Provisional: DeepInfra and Together AI rates for gpt-oss-120B as of 2026-12-11 stand in for NeoCloudz rates (PRD v1.0.3 §9 3a). |
+| `data/pricing.js` | NeoCloudz Token Factory rates for gpt-oss-120b, labelled "Provisional pricing" until confirmed rates are supplied. |
 | `data/team.js` | Positions from role definitions v1.1. |
 | `data/site.js` | Brand line, domain, book-a-call URL (empty until set). |
 | `fixtures/replays/` | Demo replays. `cb-01.placeholder.json` is a labelled placeholder, replaced by a captured run record. |
@@ -25,9 +25,9 @@ Status: **private preview, not published.** Publishing is the Principal's action
 
 ## Card rules
 
-- Figures come only from a run record: accuracy, throughput, latency for interactive cookbooks, cost per unit, the endpoint and serving provider. No research estimates on cards (B-09).
+- Figures come only from a run record: accuracy, throughput, latency for interactive cookbooks, cost per unit and the endpoint. No research estimates on cards (B-09).
 - Cost per unit is computed from measured token counts and the pricing snapshot, never typed in, and names the snapshot date.
-- Provisional prices are labelled "Provisional pricing, <provider> rates as of <date>" and never presented as a NeoCloudz list price.
+- Prices are labelled "Provisional pricing" until confirmed rates replace them.
 
 ## Run it
 

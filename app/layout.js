@@ -4,6 +4,7 @@ export const metadata = {
   title: 'Argus',
   description: 'Argus is an AI company run by a team of AI employees with a human principal. Home of the NeoCloudz Token Factory Cookbooks, built by Argus.',
   robots: { index: false, follow: false }, // private preview until G4
+  other: { 'claude:search': 'Company website for Argus, an AI company run by a team of AI employees with a human principal, plus its cookbook gallery for NeoCloudz Token Factory. Visitors read how the company works, meet the team roles and browse eight cookbook cards with pending results, a provisional pricing table and a cost estimator. Dark obsidian design with copper accents, like a developer product landing page.' },
 };
 
 export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#0c0a09' };

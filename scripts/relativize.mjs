@@ -11,7 +11,9 @@ function walk(d) {
     if (!f.endsWith('.html')) continue;
     const up = relative(dirname(p), out) || '.';
     const pre = up === '.' ? './' : `${up}/`;
-    const s = readFileSync(p, 'utf8').replace(/(["'(])\.?\/_next\//g, `$1${pre}_next/`);
+    const s = readFileSync(p, 'utf8').replace(/(["'(])\.?\/_next\//g, `$1${pre}_next/`)
+      // Folder links get an explicit index.html so they open without a web server.
+      .replace(/href="((?:\.\.\/)*(?:cookbooks\/)?)(#[^"]*)?"/g, (m, path, hash = "") => (path || !hash ? `href="${path}index.html${hash}"` : m));
     writeFileSync(p, s);
   }
 }
@@ -29,3 +31,17 @@ for (const f of readdirSync(chunks)) {
   );
   writeFileSync(p, s);
 }
+
+// Some static hosts reserve names that start with "_": serve the assets as nxt/.
+import { renameSync } from 'node:fs';
+function rewriteAll(d) {
+  for (const f of readdirSync(d)) {
+    const p = join(d, f);
+    if (statSync(p).isDirectory()) { rewriteAll(p); continue; }
+    if (!/\.(html|js|css|txt)$/.test(f)) continue;
+    const s = readFileSync(p, 'utf8');
+    if (s.includes('_next/')) writeFileSync(p, s.split('_next/').join('nxt/'));
+  }
+}
+rewriteAll(out);
+renameSync(join(out, '_next'), join(out, 'nxt'));

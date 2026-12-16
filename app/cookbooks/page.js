@@ -71,7 +71,7 @@ export default function Cookbooks() {
           <div className="wrap">
             <div className="head">
               <h2>Pricing</h2>
-              <p>Cost per unit on each card comes from measured token counts priced from a dated snapshot.</p>
+              <p>Cost per unit on each card comes from measured token counts on NeoCloudz Token Factory.</p>
             </div>
             <div className="price-grid">
               <div className="panel">
@@ -79,12 +79,10 @@ export default function Cookbooks() {
                 <table>
                   <thead><tr><th>{pricing.model}, USD per 1M tokens</th><th>Input / output</th></tr></thead>
                   <tbody>
-                    {pricing.providers.map((p) => (
-                      <tr key={p.id}><td>{p.name} ({p.role.toLowerCase()})</td><td>${p.input} / ${p.output}</td></tr>
-                    ))}
+                    <tr><td>{pricing.endpoint}</td><td>${pricing.input} / ${pricing.output}</td></tr>
                   </tbody>
                 </table>
-                <p className="tiny">Stand-in rates from the hosted provider serving the development gateway, used until NeoCloudz rates are confirmed. Not a NeoCloudz list price.</p>
+                <p className="tiny">Provisional rates, updated when confirmed rates are published.</p>
               </div>
               <CostCalculator />
             </div>

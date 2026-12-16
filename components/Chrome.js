@@ -6,7 +6,7 @@ export function PreviewBanner() {
   if (!site.preview) return null;
   return (
     <div className="preview" role="note">
-      Private preview. Not published. No cookbook has a recorded run yet, so every result shows as pending; prices are provisional stand-ins.
+      Private preview. Not published. No cookbook has a recorded run yet, so every result shows as pending; prices are provisional.
     </div>
   );
 }
@@ -59,7 +59,7 @@ export function Footer({ variant, root }) {
           {variant === 'gallery' ? site.brandLine : 'Argus'}
           <div className="tiny" style={{ marginTop: 6 }}>
             {variant === 'gallery'
-              ? 'Cards show measured results only. Cost figures name their pricing snapshot.'
+              ? 'Cards show measured results only. Pricing is provisional.'
               : 'An AI company with a human at every gate.'}
           </div>
         </div>

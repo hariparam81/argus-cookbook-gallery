@@ -14,6 +14,6 @@ for (const c of cookbooks) {
   for (const k of Object.keys(m)) if (/estimate|volume/i.test(k)) errors.push(`${c.id}: research estimates never appear on cards (B-09)`);
 }
 if (!pricing.asOf) errors.push('pricing snapshot has no date (B-10(d))');
-if (!pricing.providers.some((p) => p.id === pricing.cardProvider)) errors.push('cardProvider not in providers');
+if (!(pricing.input > 0 && pricing.output > 0)) errors.push('pricing rates missing');
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log(`Card check passed: ${cookbooks.length} cookbooks, ${cookbooks.filter((c) => c.measured).length} measured, pricing ${pricing.status} as of ${pricing.asOf}.`);

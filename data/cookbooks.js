@@ -202,7 +202,7 @@ export const cookbooks = [
 // Shape of `measured`, filled only from a run record (REQ-CHS-090/091):
 // {
 //   runRecord: 'cb-01/golden-v1/2027-01-08T10:00Z',  // id of the replayable run record
-//   measuredOn: 'argus-gw via DeepInfra',            // endpoint and serving provider
+//   measuredOn: 'NeoCloudz Token Factory',           // endpoint
 //   accuracy: { label: 'Topic accuracy', value: '93.1%' },
 //   throughput: '1,850 records / min',
 //   latency: null,                                     // interactive cookbooks only
