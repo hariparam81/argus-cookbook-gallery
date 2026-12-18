@@ -1,6 +1,6 @@
 # Hosting plan
 
-Nothing here is switched on before the Principal's G4 go.
+Nothing here is switched on before the Human's G4 go.
 
 ## Target
 

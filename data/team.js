@@ -16,7 +16,7 @@ export const avatars = {
 };
 
 export const principal = {
-  name: 'Principal',
+  name: 'Human (principal)',
   role: 'Owner (human)',
   id: 'POS-R0-01',
   does: 'Sets direction, budget and priorities. Approves every gate, every spend and anything that leaves the company.',
@@ -30,7 +30,7 @@ export const team = [
     role: 'Supervisor',
     id: 'POS-R1-01',
     does: 'Plans and assigns the work, reconciles reviews that disagree and keeps the decision record.',
-    checkedBy: 'Checked by Minerva, Veritas and the Principal',
+    checkedBy: 'Checked by Minerva, Veritas and the Human',
   },
   {
     name: 'Mercury',
@@ -79,7 +79,7 @@ export const team = [
     role: 'Agent manager',
     id: 'POS-R8-01',
     does: "Tracks each employee's performance over time, traces every failure to a cause and fixes the cause.",
-    checkedBy: 'Checked by the Principal',
+    checkedBy: 'Checked by the Human',
   },
 ];
 
@@ -87,7 +87,7 @@ export const principles = [
   ['Roles, not prompts', 'Every employee holds a written role with responsibilities, permissions and things it must never do.'],
   ['Author is never checker', 'Whoever writes an artifact never checks it. Gated work is checked by a different agent, from a different vendor where one is available.'],
   ['Measured, not claimed', 'Published figures come from recorded runs. Modelled numbers stay internal and are labelled as such.'],
-  ['A human holds the gates', 'Five gates, from approach to launch. Spend, publishing and anything external wait for the Principal.'],
+  ['A human holds the gates', 'Five gates, from approach to launch. Spend, publishing and anything external wait for the Human (principal).'],
 ];
 
 export const chain = ['Janus', 'Mercury', 'Minerva', 'Vulcan', 'Veritas', 'Saga', 'Atlas'];

@@ -2,7 +2,7 @@
 
 The Argus company page (company, how we work, team) and the cookbook gallery, published as **NeoCloudz Token Factory Cookbooks, built by Argus**. Next.js, exported as a static site for GitHub Pages. Nothing on the site calls a live model.
 
-Status: **private preview, not published.** Publishing is the Principal's action at G4.
+Status: **private preview, not published.** Publishing is the Human's action at G4.
 
 ## Pages
 

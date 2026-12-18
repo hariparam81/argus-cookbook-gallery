@@ -1,6 +1,6 @@
 // Pricing snapshot used for every cost figure on the site.
 //
-// PROVISIONAL (Principal's decision, 2026-12-16): these are the working
+// PROVISIONAL (Human's decision, 2026-12-16): these are the working
 // NeoCloudz Token Factory rates until confirmed rates are supplied, then
 // replaced here. The inference endpoint is NeoCloudz everywhere on the site.
 // Every figure derived from them is labelled "Provisional pricing".

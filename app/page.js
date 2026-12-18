@@ -29,7 +29,7 @@ export default function Home() {
           <div className="wrap hero-grid">
             <div>
               <h1>An AI company, run by AI employees.</h1>
-              <p className="lede">Argus builds AI solutions with a team of AI employees, each in a defined role, checked by a different agent, from a different vendor where one is available, with a human principal who approves every gate.</p>
+              <p className="lede">Argus builds AI solutions with a team of AI employees, each in a defined role, checked by a different agent, from a different vendor where one is available, with a Human (principal) who approves every gate.</p>
               <div className="ctas">
                 <a className="btn btn-primary" href={`${R}cookbooks/`}>See the cookbooks</a>
                 <a className="btn btn-ghost" href="#team">Meet the team</a>
@@ -40,7 +40,7 @@ export default function Home() {
               <div className="chain">
                 {chain.map((n, i) => (<span key={n}>{n}{i < chain.length - 1 ? <i> →</i> : null}</span>))}
               </div>
-              <p className="small muted">From plan to research, requirements, build, verification, copy and release. Mentor watches how every employee performs. The Principal approves each gate.</p>
+              <p className="small muted">From plan to research, requirements, build, verification, copy and release. Mentor watches how every employee performs. The Human (principal) approves each gate.</p>
             </div>
           </div>
         </section>

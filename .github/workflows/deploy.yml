@@ -1,5 +1,5 @@
 # Deploys the static export to GitHub Pages.
-# Manual trigger only: publishing is the Principal's action at G4 (REQ-GAL-001, D8).
+# Manual trigger only: publishing is the Human's action at G4 (REQ-GAL-001, D8).
 # Before the first run: Settings > Pages > Source = GitHub Actions, and set the
 # custom domain argus.harishparam.com (public/CNAME is added at the same time).
 name: Deploy to GitHub Pages
