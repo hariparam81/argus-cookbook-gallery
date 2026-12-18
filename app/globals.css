@@ -202,3 +202,20 @@ footer a { text-decoration: none; color: var(--ink-2); }
 .verdict.pass { color: var(--bronze); }
 .verdict.fail { color: var(--warn); }
 .mock code { font-size: 12px; color: var(--ink-2); }
+
+/* About: name meaning and the work loop */
+.about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+@media (max-width: 900px) { .about { grid-template-columns: minmax(0, 1fr); } }
+.name-parts { display: grid; gap: 16px; margin: 0; }
+.name-parts div { border-left: 2px solid var(--copper); padding-left: 14px; }
+.name-parts dt { font-weight: 700; color: var(--copper-2); font-size: 18px; }
+.name-parts dd { margin: 4px 0 0; color: var(--ink-2); }
+.loop { margin: 0; display: grid; gap: 10px; justify-items: center; }
+.loop svg { width: 100%; max-width: 460px; height: auto; }
+.loop text { font-family: var(--sans); }
+.loop-name { fill: var(--ink); font-size: 14px; font-weight: 650; }
+.loop-role { fill: var(--ink-3); font-size: 11px; }
+.loop-human { fill: var(--ink); font-size: 20px; font-weight: 750; }
+.loop-sub { fill: var(--ink-2); font-size: 12px; }
+.loop-orbit { fill: var(--ink-3); font-size: 12px; }
+.loop figcaption { text-align: center; max-width: 420px; }

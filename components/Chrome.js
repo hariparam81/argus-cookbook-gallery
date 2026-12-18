@@ -40,6 +40,7 @@ export function TopBar({ variant, root }) {
           Collegium Machina Labs
         </a>
         <nav className="nav" aria-label="Main">
+          <a href="#about">About</a>
           <a href="#how">How we work</a>
           <a href="#team">Team</a>
           <a href={`${r}cookbooks/`}>Cookbooks</a>
