@@ -14,6 +14,9 @@
     "golden set gs-cb01-v0.1 is provisional",
     "not started as a measured run"
   ],
+  "estimatedRunCost": 0.011749,
+  "costEstimated": true,
+  "pricing": "provisional pricing snapshot 2026-12-16",
   "figures": [
     [
       "Schema-valid results",
@@ -46,5 +49,5 @@
       "not_assessed"
     ]
   ],
-  "notShown": "Throughput, latency and cost per 1,000: a local mock answers in milliseconds and its token counts are synthetic, so these say nothing about a real endpoint."
+  "notShown": "Throughput, latency and cost per 1,000 on the card: a local mock answers in milliseconds and its token counts are synthetic, so these say nothing about a real endpoint."
 }

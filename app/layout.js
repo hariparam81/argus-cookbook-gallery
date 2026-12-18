@@ -1,10 +1,26 @@
+import '@fontsource-variable/inter';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
 import './globals.css';
+import { site } from '../data/site';
 
 export const metadata = {
-  title: 'Argus',
-  description: 'Argus is an AI company run by a team of AI employees with a human principal. Home of the NeoCloudz Token Factory Cookbooks, built by Argus.',
+  // The canonical domain is set up at G4 (HOSTING.md); canonical and social URLs point there.
+  metadataBase: new URL(`https://${site.domain}`),
+  title: 'Argus: AI solutions and the NeoCloudz Token Factory Cookbooks',
+  description: 'Argus builds AI solutions with a team of AI employees and a human who approves every gate. Home of the NeoCloudz Token Factory Cookbooks, built by Argus.',
   robots: { index: false, follow: false }, // private preview until G4
-  other: { 'claude:search': 'Company website for Argus, an AI company run by a team of AI employees with a human principal, plus its cookbook gallery for NeoCloudz Token Factory. Visitors read how the company works, meet the team roles and browse eight cookbook cards with pending results, a provisional pricing table and a cost estimator. Dark obsidian design with copper accents, like a developer product landing page.' },
+  icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }] },
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    siteName: 'Argus',
+    title: 'Argus: AI solutions and the NeoCloudz Token Factory Cookbooks',
+    description: 'Runnable cookbooks for high-volume AI work, with the evaluation and the cost per unit shown up front.',
+    url: '/',
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'NeoCloudz Token Factory Cookbooks, built by Argus' }],
+  },
+  twitter: { card: 'summary_large_image', images: ['/og.png'] },
 };
 
 export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#0c0a09' };
@@ -12,11 +28,6 @@ export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-      </head>
       <body>{children}</body>
     </html>
   );

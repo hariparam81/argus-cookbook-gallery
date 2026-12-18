@@ -18,7 +18,7 @@ function MockMetrics({ run }) {
     <div className="mock">
       <div className="mock-head">
         <span className="badge mock-stamp">MOCK RUN</span>
-        <span className="tiny">No model called. Not results.</span>
+        <span className="tiny">No live inference. Provisional GS-CB01 v0.1 synthetic dataset. Costs ESTIMATED. Not formal acceptance or G4.</span>
       </div>
       <div className="metrics">
         {run.figures.map(([k, v, verdict]) => (
@@ -30,7 +30,7 @@ function MockMetrics({ run }) {
         ))}
       </div>
       <p className="pending">
-        Recorded on a local keyword-rule mock endpoint, {run.items} records of golden set {run.goldenSet}: {run.results} results, {run.exceptionsRouted} sent to review. These figures test the pipeline, not a model. Run <code>{run.runId}</code>, commit <code>{run.repoCommit.slice(0, 7)}</code>.
+        Recorded on a local keyword-rule mock endpoint: {run.items} examples processed, {run.results} classified, {run.exceptionsRouted} exceptions, golden set {run.goldenSet}. These figures test the pipeline, not a model. Run cost ${run.estimatedRunCost.toFixed(6)} ESTIMATED from mock token counts at {run.pricing}. Run <code>{run.runId}</code>, commit <code>{run.repoCommit.slice(0, 7)}</code>.
       </p>
       <p className="pending">Not shown: {run.notShown}</p>
     </div>

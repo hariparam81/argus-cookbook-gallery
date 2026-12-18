@@ -20,7 +20,7 @@
   --warn-dim: rgba(224, 178, 92, 0.12);
   --radius: 14px;
   --max: 1200px;
-  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 }
 

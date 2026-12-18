@@ -59,7 +59,7 @@ export function Footer({ variant, root }) {
           {variant === 'gallery' ? site.brandLine : 'Argus'}
           <div className="tiny" style={{ marginTop: 6 }}>
             {variant === 'gallery'
-              ? 'Cards show measured results only. Pricing is provisional.'
+              ? 'Cards show measured results only; CB-01 shows a labelled mock run. Pricing is provisional.'
               : 'An AI company with a human at every gate.'}
           </div>
         </div>

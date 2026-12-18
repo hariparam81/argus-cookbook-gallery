@@ -11,12 +11,16 @@ export const pricing = {
   model: 'gpt-oss-120b',
   endpoint: 'NeoCloudz Token Factory',
   unit: 'USD per 1M tokens',
+  // Stand-in rates (Human decision 2026-12-16): DeepInfra's published gpt-oss-120b rate,
+  // from the getdeploying.com price list updated 2026-12-11 (ARG-16 evidence).
+  source: 'DeepInfra rate',
+  sourceNote: "DeepInfra's published gpt-oss-120b rate (getdeploying.com price list)",
   input: 0.037,
   output: 0.17,
 };
 
 export function pricingLabel() {
-  return 'Provisional pricing';
+  return `Provisional pricing, DeepInfra rates as of ${pricing.asOf}`;
 }
 
 // Cost of a unit of work from token counts (reasoning tokens bill as output). Returns USD.

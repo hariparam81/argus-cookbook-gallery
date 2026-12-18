@@ -71,7 +71,7 @@ export const team = [
     name: 'Atlas',
     role: 'Release and operations',
     id: 'POS-R7-01',
-    does: 'Runs the infrastructure, switches endpoints, re-measures every published figure and ships releases.',
+    does: 'Runs the infrastructure, switches endpoints, re-measures published figures on the launch endpoint where possible and ships releases.',
     checkedBy: 'Checked by Saga and Janus',
   },
   {

@@ -18,6 +18,7 @@ for (const c of cookbooks) {
 import { readFileSync } from 'node:fs';
 const mock = JSON.parse(readFileSync(new URL('../fixtures/runs/cb-01-mock.json', import.meta.url), 'utf8'));
 if (mock.kind !== 'mock' || !/mock/i.test(mock.endpoint)) errors.push('cb-01 mock run: not from a mock endpoint');
+if (mock.estimatedRunCost != null && mock.costEstimated !== true) errors.push('cb-01 mock run: cost must be marked ESTIMATED');
 if (!mock.runId || !mock.repoCommit) errors.push('cb-01 mock run: no run id or commit');
 if (!(mock.acceptanceBlockers || []).some((b) => /mock/i.test(b))) errors.push('cb-01 mock run: missing mock blocker');
 if (cookbooks.find((c) => c.id === 'cb-01').measured) errors.push('cb-01: measured set while showing a mock run');

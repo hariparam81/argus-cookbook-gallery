@@ -39,6 +39,9 @@ const summary = {
   results: m.items_recorded - m.exceptions,
   exceptionsRouted: m.exceptions,
   acceptanceBlockers: m.acceptance_blockers,
+  estimatedRunCost: cost.cost,
+  costEstimated: cost.estimated,
+  pricing: `${cost.pricing_label.toLowerCase()} snapshot ${cost.pricing_snapshot_date}`,
   figures: [
     ['Schema-valid results', pct(crit['AC-04'].measured), crit['AC-04'].verdict],
     ['Exception rate', pct(crit['AC-05'].measured), crit['AC-05'].verdict],
@@ -47,7 +50,7 @@ const summary = {
     ['Priority accuracy', pct(crit['AC-03'].measured), crit['AC-03'].verdict],
     ['Judge score', null, crit['AC-06'].verdict],
   ],
-  notShown: 'Throughput, latency and cost per 1,000: a local mock answers in milliseconds and its token counts are synthetic, so these say nothing about a real endpoint.',
+  notShown: 'Throughput, latency and cost per 1,000 on the card: a local mock answers in milliseconds and its token counts are synthetic, so these say nothing about a real endpoint.',
 };
 writeFileSync('fixtures/runs/cb-01-mock.json', JSON.stringify(summary, null, 2) + '\n');
 
