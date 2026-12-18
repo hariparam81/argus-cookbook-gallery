@@ -38,7 +38,7 @@ export default function Cookbooks() {
           <div className="wrap">
             <div className="head">
               <h2>Start from your use case</h2>
-              <p>Eight cookbooks, each a repo you can clone: code, evaluation, performance, economics and production notes. Cards fill in from recorded runs as each cookbook passes its evaluation.</p>
+              <p>Eight cookbooks, each a repo you can clone: code, evaluation, performance, economics and production notes. CB-01 shows its recorded mock run, labelled as such; the rest are planned. Cards fill in from measured runs as each cookbook passes its evaluation.</p>
             </div>
             <Gallery />
           </div>

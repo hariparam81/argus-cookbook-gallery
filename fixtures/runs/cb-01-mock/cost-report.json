@@ -1,0 +1,34 @@
+{
+  "billable_calls": 333,
+  "billable_output_tokens": 25540,
+  "cache_usage_coverage": "none",
+  "cached_input_tokens": 0,
+  "cached_tokens": 0,
+  "cached_tokens_reported": false,
+  "calls": 360,
+  "calls_missing_cache_count": 333,
+  "calls_with_cache_count": 0,
+  "completion_tokens": 25540,
+  "cost": 0.011749,
+  "cost_breakdown": {
+    "cached_input": 0.0,
+    "output": 0.0043418,
+    "standard_input": 0.0074074
+  },
+  "cost_per_1000_items": 0.039164,
+  "currency": "USD",
+  "estimate_reasons": [
+    "cached_usage_not_reported"
+  ],
+  "estimated": true,
+  "items": 300,
+  "notes": [
+    "ESTIMATED: the endpoint did not report cached tokens on any of 333 priced calls; all input tokens are priced at the full input rate. This is an upper bound, not a billed figure."
+  ],
+  "pricing_label": "Provisional pricing",
+  "pricing_snapshot_date": "2026-12-16",
+  "prompt_tokens": 200200,
+  "run_id": "20261218T231506Z-121d63",
+  "standard_input_tokens": 200200,
+  "tokens_per_item": 752.5
+}

@@ -4,13 +4,42 @@ import { cookbooks } from '../data/cookbooks';
 import { pricingLabel, unitCost } from '../data/pricing';
 import { bookCallHref } from '../data/site';
 import ReplayPlayer from './ReplayPlayer';
-import cb01Replay from '../fixtures/replays/cb-01.placeholder.json';
+import cb01Replay from '../fixtures/replays/cb-01.mock.json';
+import cb01Mock from '../fixtures/runs/cb-01-mock.json';
 
 const replays = { 'cb-01': cb01Replay };
+// Recorded mock runs: zero-spend runs against a local mock endpoint. Shown as MOCK, never as measured.
+const mockRuns = { 'cb-01': cb01Mock };
+const verdictText = { pass: 'pass', fail: 'below target', not_assessed: 'not assessed' };
 const cats = ['All', ...Array.from(new Set(cookbooks.map((c) => c.category)))];
+
+function MockMetrics({ run }) {
+  return (
+    <div className="mock">
+      <div className="mock-head">
+        <span className="badge mock-stamp">MOCK RUN</span>
+        <span className="tiny">No model called. Not results.</span>
+      </div>
+      <div className="metrics">
+        {run.figures.map(([k, v, verdict]) => (
+          <div className="metric has" key={k}>
+            <span>{k}</span>
+            <b>{v ?? 'Not assessed'}</b>
+            {v != null && <em className={`verdict ${verdict}`}>{verdictText[verdict] || verdict}</em>}
+          </div>
+        ))}
+      </div>
+      <p className="pending">
+        Recorded on a local keyword-rule mock endpoint, {run.items} records of golden set {run.goldenSet}: {run.results} results, {run.exceptionsRouted} sent to review. These figures test the pipeline, not a model. Run <code>{run.runId}</code>, commit <code>{run.repoCommit.slice(0, 7)}</code>.
+      </p>
+      <p className="pending">Not shown: {run.notShown}</p>
+    </div>
+  );
+}
 
 function Metrics({ c }) {
   const m = c.measured;
+  if (!m && mockRuns[c.id]) return <MockMetrics run={mockRuns[c.id]} />;
   const rows = [
     ['Accuracy', m?.accuracy ? `${m.accuracy.value} ${m.accuracy.label.toLowerCase()}` : null],
     ['Throughput', m?.throughput],
@@ -23,17 +52,24 @@ function Metrics({ c }) {
         {rows.map(([k, v]) => (
           <div className={`metric${v ? ' has' : ''}`} key={k}>
             <span>{k}</span>
-            <b>{v || 'Pending'}</b>
+            <b>{v || 'Not yet run'}</b>
           </div>
         ))}
       </div>
       <p className="pending">
         {m
           ? `Measured on ${m.measuredOn}. ${pricingLabel()}. Run ${m.runRecord}.`
-          : c.held || 'Recorded runs pending. Figures appear only from a measured run.'}
+          : c.held || 'Planned. No run recorded yet. Costs for planned cookbooks are estimates from the estimator below; figures appear here only from a recorded run.'}
       </p>
     </>
   );
+}
+
+function status(c) {
+  if (c.measured) return <span className="badge launch">Measured</span>;
+  if (mockRuns[c.id]) return <span className="badge mock-stamp">Recorded mock run</span>;
+  if (c.held) return <span className="badge held">Held</span>;
+  return <span className="badge">{c.launchSet ? 'Planned · launch set' : 'Planned'}</span>;
 }
 
 export default function Gallery() {
@@ -72,13 +108,11 @@ export default function Gallery() {
             <article key={c.id} id={c.id} className={`card${isOpen ? ' open' : ''}`}>
               <div className="card-top">
                 <span className="num">CB-0{c.n} · {c.category}</span>
-                {c.held ? <span className="badge held">Held</span>
-                  : c.launchSet ? <span className="badge launch">Proposed launch set</span>
-                  : <span className="badge">Sample code</span>}
+                {status(c)}
               </div>
               <h3>{c.title}</h3>
               <p className="blurb">{c.blurb}</p>
-              <p className="tiny">Model under test: {c.model || 'named once measured'}{c.modelNote ? `. ${c.modelNote}` : ''}</p>
+              <p className="tiny">Model under test: {c.model || 'named once measured'}{c.modelNote ? `. ${c.modelNote}` : ''}{!c.measured && mockRuns[c.id] ? '. Not called in the mock run.' : ''}</p>
               <Metrics c={c} />
               {isOpen && (
                 <div className="detail">

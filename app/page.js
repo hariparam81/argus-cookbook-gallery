@@ -86,7 +86,7 @@ export default function Home() {
                 <span className="tiny">Proposed launch set</span>
                 <div className="mini">
                   {launch.map((c) => (
-                    <a key={c.id} href={`${R}cookbooks/#${c.id}`}><span>{c.title}</span><span className="tiny">Runs pending</span></a>
+                    <a key={c.id} href={`${R}cookbooks/#${c.id}`}><span>{c.title}</span><span className="tiny">{c.id === 'cb-01' ? 'Mock run recorded' : 'Planned'}</span></a>
                   ))}
                 </div>
               </div>

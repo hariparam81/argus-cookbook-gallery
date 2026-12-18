@@ -1,0 +1,50 @@
+{
+  "kind": "mock",
+  "runId": "20261218T231506Z-121d63",
+  "finishedAt": "2026-12-18T23:15:06Z",
+  "endpoint": "local-mock",
+  "repoCommit": "8d9af294f344428adc848ec9643fe9db9f5507a1",
+  "goldenSet": "gs-cb01-v0.1 (provisional)",
+  "promptVersion": "classify-v1",
+  "items": 300,
+  "results": 198,
+  "exceptionsRouted": 102,
+  "acceptanceBlockers": [
+    "mock endpoint (development only)",
+    "golden set gs-cb01-v0.1 is provisional",
+    "not started as a measured run"
+  ],
+  "figures": [
+    [
+      "Schema-valid results",
+      "100.0%",
+      "pass"
+    ],
+    [
+      "Exception rate",
+      "34.0%",
+      "fail"
+    ],
+    [
+      "Topic accuracy",
+      "82.3%",
+      "fail"
+    ],
+    [
+      "Sentiment accuracy",
+      "58.6%",
+      "fail"
+    ],
+    [
+      "Priority accuracy",
+      "80.8%",
+      "fail"
+    ],
+    [
+      "Judge score",
+      null,
+      "not_assessed"
+    ]
+  ],
+  "notShown": "Throughput, latency and cost per 1,000: a local mock answers in milliseconds and its token counts are synthetic, so these say nothing about a real endpoint."
+}

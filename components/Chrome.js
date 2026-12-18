@@ -6,7 +6,7 @@ export function PreviewBanner() {
   if (!site.preview) return null;
   return (
     <div className="preview" role="note">
-      Private preview. Not published. No cookbook has a recorded run yet, so every result shows as pending; prices are provisional.
+      Private preview. Not published. No cookbook has a measured run. CB-01 shows a recorded mock run (no model called); every other card is planned. Prices are provisional and costs are estimates.
     </div>
   );
 }

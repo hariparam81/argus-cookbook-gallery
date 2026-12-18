@@ -192,3 +192,13 @@ footer a { text-decoration: none; color: var(--ink-2); }
 .avatar.photo { width: 72px; height: 72px; border-radius: 16px; object-fit: cover; background: var(--surface-2); border: 1px solid var(--border); }
 .avatar.photo { width: 96px; height: 96px; border-radius: 18px; }
 .person.human .avatar { width: 96px; height: 96px; border-radius: 18px; font-size: 36px; }
+
+/* Recorded mock run (CB-01): dashed warn frame so it never reads as a measured result. */
+.mock { display: grid; gap: 10px; border: 1px dashed rgba(224, 178, 92, 0.45); border-radius: 12px; padding: 10px; background: var(--warn-dim); }
+.mock-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.badge.mock-stamp { color: var(--warn); background: var(--warn-dim); border-color: rgba(224, 178, 92, 0.45); letter-spacing: 0.04em; }
+.mock .metric b { font-family: var(--mono); font-size: 14px; }
+.verdict { display: block; font-style: normal; font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+.verdict.pass { color: var(--bronze); }
+.verdict.fail { color: var(--warn); }
+.mock code { font-size: 12px; color: var(--ink-2); }
