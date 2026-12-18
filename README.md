@@ -1,6 +1,8 @@
-# Argus company site and cookbook gallery
+# Collegium Machina Labs company site and cookbook gallery
 
-The Argus company page (company, how we work, team) and the cookbook gallery, published as **NeoCloudz Token Factory Cookbooks, built by Argus**. Next.js, exported as a static site for GitHub Pages. Nothing on the site calls a live model.
+Public name **Collegium Machina Labs** (Human decision 2026-12-18); "Argus" stays the internal code name in repos and code.
+
+The Collegium Machina Labs company page (company, how we work, team) and the cookbook gallery, published as **NeoCloudz Token Factory Cookbooks, built by Collegium Machina Labs**. Next.js, exported as a static site for GitHub Pages. Nothing on the site calls a live model.
 
 Status: **private preview, not published.** Publishing is the Human's action at G4.
 
@@ -8,7 +10,7 @@ Status: **private preview, not published.** Publishing is the Human's action at 
 
 | Path | What it is |
 |---|---|
-| `/` | Argus: what the company is, how it works, the team of AI employees, what it is building |
+| `/` | Collegium Machina Labs: what the company is, how it works, the team of AI employees, what it is building |
 | `/cookbooks/` | The gallery (REQ-GAL-002): hero, eight cookbook cards, how it works, models, pricing, NeoCloudz strips, book a call |
 
 ## Where things live

@@ -6,10 +6,10 @@ import { site, bookCallHref } from '../../data/site';
 import { pricing, pricingLabel } from '../../data/pricing';
 
 export const metadata = {
-  title: 'NeoCloudz Token Factory Cookbooks, built by Argus',
+  title: 'NeoCloudz Token Factory Cookbooks, built by Collegium Machina Labs',
   description: "Don't start from a model. Start from a cookbook. Runnable cookbooks for high-volume AI work, with the evaluation and the cost per unit shown up front.",
   alternates: { canonical: '/cookbooks/' },
-  openGraph: { type: 'website', siteName: 'Argus', title: 'NeoCloudz Token Factory Cookbooks, built by Argus', url: '/cookbooks/', images: [{ url: '/og.png', width: 1200, height: 630, alt: 'NeoCloudz Token Factory Cookbooks, built by Argus' }] },
+  openGraph: { type: 'website', siteName: 'Collegium Machina Labs', title: 'NeoCloudz Token Factory Cookbooks, built by Collegium Machina Labs', url: '/cookbooks/', images: [{ url: '/og.png', width: 1200, height: 630, alt: 'NeoCloudz Token Factory Cookbooks, built by Collegium Machina Labs' }] },
 };
 
 const R = '../';

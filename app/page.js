@@ -29,7 +29,7 @@ export default function Home() {
           <div className="wrap hero-grid">
             <div>
               <h1>An AI company, run by AI employees.</h1>
-              <p className="lede">Argus builds AI solutions with a team of AI employees, each in a defined role, checked by a different agent, from a different vendor where one is available, with a Human (principal) who approves every gate.</p>
+              <p className="lede">Collegium Machina Labs builds AI solutions with a team of AI employees, each in a defined role, checked by a different agent, from a different vendor where one is available, with a Human (principal) who approves every gate.</p>
               <div className="ctas">
                 <a className="btn btn-primary" href={`${R}cookbooks/`}>See the cookbooks</a>
                 <a className="btn btn-ghost" href="#team">Meet the team</a>
