@@ -6,7 +6,7 @@ export const site = {
   byline: 'built by Argus',
   brandLine: 'NeoCloudz Token Factory Cookbooks, built by Argus',
   hero: "Don't start from a model. Start from a cookbook.",
-  domain: 'argus.harishparam.com', // custom domain, set up at G4 only
+  domain: 'cmlabs.harishparam.com', // custom domain, set up at G4 only
   // Book-a-call is the primary CTA (REQ-GAL-008). Set the scheduling URL before G4.
   // Each click carries ?cookbook=<id> so calls booked are counted per cookbook (B-06, B-07).
   bookCallUrl: '',
