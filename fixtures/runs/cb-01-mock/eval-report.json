@@ -1,0 +1,198 @@
+{
+  "acceptance_blockers": [
+    "mock endpoint (development only)",
+    "golden set gs-cb01-v0.1 is provisional",
+    "not started as a measured run"
+  ],
+  "confidence_threshold": 0.7,
+  "cookbook": "cb-01-batch-classification",
+  "criteria": [
+    {
+      "criterion": "Topic accuracy (exact match, items not exception-routed)",
+      "detail": {
+        "n": 198,
+        "top_confusions": {
+          "account access -> billing": 3,
+          "account access -> onboarding": 5,
+          "integration -> account access": 2,
+          "integration -> billing": 4,
+          "onboarding -> integration": 4,
+          "onboarding -> performance": 6,
+          "other -> bug": 1,
+          "performance -> integration": 5
+        }
+      },
+      "id": "AC-01",
+      "measured": 0.8232,
+      "pass_mark": ">= 90%",
+      "verdict": "fail"
+    },
+    {
+      "criterion": "Sentiment accuracy",
+      "detail": {
+        "n": 198,
+        "top_confusions": {
+          "negative -> neutral": 64,
+          "neutral -> negative": 6,
+          "neutral -> positive": 1,
+          "positive -> negative": 7,
+          "positive -> neutral": 4
+        }
+      },
+      "id": "AC-02",
+      "measured": 0.5859,
+      "pass_mark": ">= 90%",
+      "verdict": "fail"
+    },
+    {
+      "criterion": "Priority accuracy",
+      "detail": {
+        "n": 198,
+        "top_confusions": {
+          "P1 -> P2": 8,
+          "P3 -> P2": 30
+        }
+      },
+      "id": "AC-03",
+      "measured": 0.8081,
+      "pass_mark": ">= 85%",
+      "verdict": "fail"
+    },
+    {
+      "criterion": "Schema-valid outputs in the results file",
+      "detail": {
+        "invalid_ids": [],
+        "items_missing_from_results_and_exceptions": []
+      },
+      "id": "AC-04",
+      "measured": 1.0,
+      "pass_mark": "100%; every failure repaired or exception-routed",
+      "verdict": "pass"
+    },
+    {
+      "criterion": "Exception rate (confidence below threshold or unrepairable)",
+      "detail": {
+        "by_reason": {
+          "low_confidence": 102,
+          "schema_invalid_after_repair": 0
+        },
+        "exceptions": 102
+      },
+      "id": "AC-05",
+      "measured": 0.34,
+      "pass_mark": "<= 10%",
+      "verdict": "fail"
+    },
+    {
+      "criterion": "Enrichment quality (judge on >= 50-row subset; judge agrees with human calibration)",
+      "detail": {
+        "judge_subset_rows": 60
+      },
+      "id": "AC-06",
+      "measured": null,
+      "pass_mark": "mean >= 4.0/5; agreement >= 80%",
+      "reason": "judge not configured: needs a pinned judge model from a different family and the human calibration scores for the 60 judge_subset rows (pending)",
+      "verdict": "not_assessed"
+    },
+    {
+      "criterion": "Resume: killed mid-run and restarted",
+      "id": "AC-07",
+      "measured": null,
+      "pass_mark": "zero items processed twice; identical output",
+      "reason": "assessed by the resume test (make resume-test / tests/test_resume.py), not by a single run",
+      "verdict": "not_assessed"
+    },
+    {
+      "criterion": "Cost report reconciles with the gateway usage log",
+      "id": "AC-08",
+      "measured": null,
+      "pass_mark": "exact token match",
+      "reason": "needs the gateway's spend log for this run; run `cb01 reconcile` with it",
+      "verdict": "not_assessed"
+    },
+    {
+      "criterion": "Card renders from measured figures only",
+      "id": "AC-09",
+      "measured": null,
+      "pass_mark": "no modelled number on the card",
+      "reason": "assessed by `cb01 card` (refuses runs without a complete record) and its tests",
+      "verdict": "not_assessed"
+    },
+    {
+      "criterion": "Clean checkout",
+      "id": "AC-10",
+      "measured": null,
+      "pass_mark": "README run passes on a fresh machine",
+      "reason": "verified by Veritas on a fresh machine",
+      "verdict": "not_assessed"
+    }
+  ],
+  "diagnostics": {
+    "ambiguous_rows_in_results": 19,
+    "exception_ids": [
+      "gs-cb01-0004",
+      "gs-cb01-0011",
+      "gs-cb01-0013",
+      "gs-cb01-0019",
+      "gs-cb01-0021",
+      "gs-cb01-0022",
+      "gs-cb01-0025",
+      "gs-cb01-0027",
+      "gs-cb01-0028",
+      "gs-cb01-0029",
+      "gs-cb01-0032",
+      "gs-cb01-0034",
+      "gs-cb01-0037",
+      "gs-cb01-0038",
+      "gs-cb01-0039",
+      "gs-cb01-0041",
+      "gs-cb01-0042",
+      "gs-cb01-0047",
+      "gs-cb01-0049",
+      "gs-cb01-0052",
+      "gs-cb01-0053",
+      "gs-cb01-0055",
+      "gs-cb01-0058",
+      "gs-cb01-0060",
+      "gs-cb01-0062",
+      "gs-cb01-0066",
+      "gs-cb01-0067",
+      "gs-cb01-0070",
+      "gs-cb01-0074",
+      "gs-cb01-0080",
+      "gs-cb01-0081",
+      "gs-cb01-0082",
+      "gs-cb01-0086",
+      "gs-cb01-0088",
+      "gs-cb01-0091",
+      "gs-cb01-0094",
+      "gs-cb01-0095",
+      "gs-cb01-0098",
+      "gs-cb01-0099",
+      "gs-cb01-0105",
+      "gs-cb01-0108",
+      "gs-cb01-0112",
+      "gs-cb01-0113",
+      "gs-cb01-0118",
+      "gs-cb01-0120",
+      "gs-cb01-0121",
+      "gs-cb01-0122",
+      "gs-cb01-0123",
+      "gs-cb01-0124",
+      "gs-cb01-0127"
+    ],
+    "topic_accuracy_ambiguous_rows": 0.6316,
+    "topic_accuracy_counting_alt_topic": 0.8485
+  },
+  "endpoint_name": "local-mock",
+  "exceptions": 102,
+  "golden_set_status": "provisional",
+  "golden_set_version": "gs-cb01-v0.1",
+  "items": 300,
+  "judge_model": null,
+  "judge_prompt_version": null,
+  "model_under_test": "gpt-oss-120b",
+  "note": "Pass/fail on the one-pager is owned by Veritas (TEST-CB01). These verdicts are this harness's reading.",
+  "results": 198,
+  "run_id": "20261218T231506Z-121d63"
+}

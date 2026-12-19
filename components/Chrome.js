@@ -6,7 +6,7 @@ export function PreviewBanner() {
   if (!site.preview) return null;
   return (
     <div className="preview" role="note">
-      Private preview. Not published. No cookbook has a recorded run yet, so every result shows as pending; prices are provisional.
+      Private preview. Not published.
     </div>
   );
 }
@@ -25,7 +25,7 @@ export function TopBar({ variant, root }) {
             <a href="#cookbooks">Cookbooks</a>
             <a href="#models">Models</a>
             <a href="#pricing">Pricing</a>
-            <a href={`${r}`}>Argus</a>
+            <a href={`${r}`}>Collegium Machina Labs</a>
           </nav>
           <a className="btn btn-primary" href="#book-a-call">Book a call</a>
         </div>
@@ -37,9 +37,10 @@ export function TopBar({ variant, root }) {
       <div className="wrap">
         <a className="mark" href={`${r}`}>
           <span className="dot" aria-hidden="true" />
-          Argus
+          Collegium Machina Labs
         </a>
         <nav className="nav" aria-label="Main">
+          <a href="#about">About</a>
           <a href="#how">How we work</a>
           <a href="#team">Team</a>
           <a href={`${r}cookbooks/`}>Cookbooks</a>
@@ -56,15 +57,15 @@ export function Footer({ variant, root }) {
     <footer>
       <div className="wrap">
         <div>
-          {variant === 'gallery' ? site.brandLine : 'Argus'}
+          {variant === 'gallery' ? site.brandLine : 'Collegium Machina Labs'}
           <div className="tiny" style={{ marginTop: 6 }}>
             {variant === 'gallery'
-              ? 'Cards show measured results only. Pricing is provisional.'
-              : 'An AI company with a human at every gate.'}
+              ? 'Cards show measured results only; CB-01 shows a labelled mock run. Pricing is provisional.'
+              : 'AI solutions, built from scratch by AI employees.'}
           </div>
         </div>
         <nav aria-label="Footer">
-          <a href={`${r}`}>Argus</a>
+          <a href={`${r}`}>Collegium Machina Labs</a>
           <a href={`${r}#team`}>Team</a>
           <a href={`${r}cookbooks/`}>Cookbooks</a>
         </nav>

@@ -20,7 +20,7 @@ export default function CostCalculator() {
       </div>
       <div>
         <div className="result">${cost < 1 ? cost.toFixed(4) : cost.toFixed(2)}</div>
-        <p className="tiny">Your inputs × NeoCloudz Token Factory rates ({pricingLabel().toLowerCase()}). Reasoning tokens bill as output. An estimate, not a measured result.</p>
+        <p className="tiny">Your inputs × stand-in rates ({pricingLabel().toLowerCase()}). Reasoning tokens bill as output. An estimate, not a measured result.</p>
       </div>
     </div>
   );

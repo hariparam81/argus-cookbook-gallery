@@ -12,6 +12,7 @@ function walk(d) {
     const up = relative(dirname(p), out) || '.';
     const pre = up === '.' ? './' : `${up}/`;
     const s = readFileSync(p, 'utf8').replace(/(["'(])\.?\/_next\//g, `$1${pre}_next/`)
+      .replace(/href="\/favicon\.svg/g, `href="${pre}favicon.svg`)
       // Folder links get an explicit index.html so they open without a web server.
       .replace(/href="((?:\.\.\/)*(?:cookbooks\/)?)(#[^"]*)?"/g, (m, path, hash = "") => (path || !hash ? `href="${path}index.html${hash}"` : m));
     writeFileSync(p, s);

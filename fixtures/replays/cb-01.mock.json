@@ -1,0 +1,36 @@
+{
+  "cookbook": "cb-01",
+  "mock": true,
+  "runId": "20261218T231506Z-121d63",
+  "note": "MOCK RUN. Replayed from run 20261218T231506Z-121d63 on local-mock, a keyword-rule mock endpoint. No model was called; figures are not model results.",
+  "steps": [
+    {
+      "stage": "load",
+      "text": "input.jsonl: 300 records, golden set gs-cb01-v0.1"
+    },
+    {
+      "stage": "call",
+      "text": "gs-cb01-0001 → local mock (no model called)"
+    },
+    {
+      "stage": "validate",
+      "text": "gs-cb01-0001 schema ok: topic performance, sentiment neutral, priority P3"
+    },
+    {
+      "stage": "retry",
+      "text": "gs-cb01-0007 mock returned 429, retried with backoff"
+    },
+    {
+      "stage": "repair",
+      "text": "gs-cb01-0007 schema failed once, repaired on attempt 2"
+    },
+    {
+      "stage": "route",
+      "text": "gs-cb01-0004 topic confidence 0.6 below 0.70 → exceptions.jsonl"
+    },
+    {
+      "stage": "report",
+      "text": "198 results, 102 exceptions, eval report and cost report written"
+    }
+  ]
+}

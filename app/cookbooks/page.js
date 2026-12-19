@@ -5,7 +5,12 @@ import CostCalculator from '../../components/CostCalculator';
 import { site, bookCallHref } from '../../data/site';
 import { pricing, pricingLabel } from '../../data/pricing';
 
-export const metadata = { title: 'NeoCloudz Token Factory Cookbooks, built by Argus' };
+export const metadata = {
+  title: 'NeoCloudz Token Factory Cookbooks, built by Collegium Machina Labs',
+  description: "Don't start from a model. Start from a cookbook. Runnable cookbooks for high-volume AI work, with the evaluation and the cost per unit shown up front.",
+  alternates: { canonical: '/cookbooks/' },
+  openGraph: { type: 'website', siteName: 'Collegium Machina Labs', title: 'NeoCloudz Token Factory Cookbooks, built by Collegium Machina Labs', url: '/cookbooks/', images: [{ url: '/og.png', width: 1200, height: 630, alt: 'NeoCloudz Token Factory Cookbooks, built by Collegium Machina Labs' }] },
+};
 
 const R = '../';
 
@@ -25,8 +30,8 @@ export default function Cookbooks() {
                 <a className="btn btn-ghost" href={bookCallHref()}>Book a call</a>
               </div>
               <div className="stats">
-                <div><b>OpenAI-compatible</b>Change one URL</div>
-                <div><b>Metered per token</b>Budget cap per key</div>
+                <div><b>OpenAI-compatible</b>At launch: change one URL</div>
+                <div><b>Metered per token</b>At launch: a budget cap per key</div>
                 <div><b>Measured cards</b>No estimates shown as results</div>
               </div>
             </div>
@@ -38,7 +43,7 @@ export default function Cookbooks() {
           <div className="wrap">
             <div className="head">
               <h2>Start from your use case</h2>
-              <p>Eight cookbooks, each a repo you can clone: code, evaluation, performance, economics and production notes. Cards fill in from recorded runs as each cookbook passes its evaluation.</p>
+              <p>Eight cookbooks, each planned as a repo you can clone at launch: code, evaluation, performance, economics and production notes. CB-01 shows its recorded mock run, labelled as such; the rest are planned. Cards fill in from measured runs as each cookbook passes its evaluation.</p>
             </div>
             <Gallery />
           </div>
@@ -49,7 +54,7 @@ export default function Cookbooks() {
             <div className="head"><h2>How it works</h2></div>
             <div className="steps">
               <div className="step"><h3>Pick a cookbook</h3><p>Start from the job, not the model. Each cookbook names the model it was measured on and what it costs per unit of work.</p></div>
-              <div className="step"><h3>Run it on your data</h3><p>Clone the repo, set the endpoint and a trial key, run one command. Each key carries its own budget cap, so a trial can't run away.</p></div>
+              <div className="step"><h3>Run it on your data</h3><p>At launch: clone the repo, set the endpoint and a trial key, and run one command. Each key is planned to carry its own budget cap, so a trial can't run away.</p></div>
               <div className="step"><h3>Scale on metered tokens</h3><p>Move the same code to production volume, or book a call for assisted onboarding.</p></div>
             </div>
           </div>
@@ -71,7 +76,7 @@ export default function Cookbooks() {
           <div className="wrap">
             <div className="head">
               <h2>Pricing</h2>
-              <p>Cost per unit on each card comes from measured token counts on NeoCloudz Token Factory.</p>
+              <p>At launch, cost per unit on each card comes from measured token counts on NeoCloudz Token Factory. Until NeoCloudz confirms its rates, a hosted provider's published rates stand in, labelled as provisional.</p>
             </div>
             <div className="price-grid">
               <div className="panel">
@@ -79,10 +84,10 @@ export default function Cookbooks() {
                 <table>
                   <thead><tr><th>{pricing.model}, USD per 1M tokens</th><th>Input / output</th></tr></thead>
                   <tbody>
-                    <tr><td>{pricing.endpoint}</td><td>${pricing.input} / ${pricing.output}</td></tr>
+                    <tr><td>{pricing.source}, standing in for {pricing.endpoint}</td><td>${pricing.input} / ${pricing.output}</td></tr>
                   </tbody>
                 </table>
-                <p className="tiny">Provisional rates, updated when confirmed rates are published.</p>
+                <p className="tiny">Source: {pricing.sourceNote}, as of {pricing.asOf}. Not a NeoCloudz list price; replaced when NeoCloudz confirms its rates.</p>
               </div>
               <CostCalculator />
             </div>

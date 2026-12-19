@@ -16,10 +16,10 @@ export const avatars = {
 };
 
 export const principal = {
-  name: 'Principal',
+  name: 'Human (principal)',
   role: 'Owner (human)',
   id: 'POS-R0-01',
-  does: 'Sets direction, budget and priorities. Approves every gate, every spend and anything that leaves the company.',
+  does: 'The overall authority. Sets direction, budget and priorities, and has the final say on what leaves the company.',
   checkedBy: 'The record is the check',
   human: true,
 };
@@ -30,7 +30,7 @@ export const team = [
     role: 'Supervisor',
     id: 'POS-R1-01',
     does: 'Plans and assigns the work, reconciles reviews that disagree and keeps the decision record.',
-    checkedBy: 'Checked by Minerva, Veritas and the Principal',
+    checkedBy: 'Checked by Minerva, Veritas and the Human',
   },
   {
     name: 'Mercury',
@@ -71,7 +71,7 @@ export const team = [
     name: 'Atlas',
     role: 'Release and operations',
     id: 'POS-R7-01',
-    does: 'Runs the infrastructure, switches endpoints, re-measures every published figure and ships releases.',
+    does: 'Runs the infrastructure, switches endpoints, re-measures published figures on the launch endpoint where possible and ships releases.',
     checkedBy: 'Checked by Saga and Janus',
   },
   {
@@ -79,17 +79,29 @@ export const team = [
     role: 'Agent manager',
     id: 'POS-R8-01',
     does: "Tracks each employee's performance over time, traces every failure to a cause and fixes the cause.",
-    checkedBy: 'Checked by the Principal',
+    checkedBy: 'Checked by the Human',
   },
 ];
 
 export const principles = [
   ['Roles, not prompts', 'Every employee holds a written role with responsibilities, permissions and things it must never do.'],
-  ['Author is never checker', 'Whoever writes an artifact never checks it. Gated work is checked by a different agent, from a different vendor where one is available.'],
-  ['Measured, not claimed', 'Published figures come from recorded runs. Modelled numbers stay internal and are labelled as such.'],
-  ['A human holds the gates', 'Five gates, from approach to launch. Spend, publishing and anything external wait for the Principal.'],
+  ['Author is never checker', 'Whoever writes a piece of work never checks it. Another agent does, from a different vendor where one is available.'],
+  ['Measured, not claimed', 'Every figure we publish comes from a recorded run.'],
+  ['A human has the final say', 'The Human (principal) is the overall authority: direction, spend and anything that leaves the company.'],
 ];
 
 export const chain = ['Janus', 'Mercury', 'Minerva', 'Vulcan', 'Veritas', 'Saga', 'Atlas'];
 
 for (const p of [principal, ...team]) p.avatar = avatars[p.name.toLowerCase()] || null;
+
+// What we're building: genres and domains, kept abstract (Human 2026-12-19).
+export const genres = [
+  ['Text and documents', 'Classify, extract, summarise and enrich large volumes of text, forms and records.'],
+  ['Vision', 'Read scanned documents, images and visual content, and turn them into structured data.'],
+  ['Audio and speech', 'Transcribe and understand calls, meetings and voice, and act on what was said.'],
+  ['Code and engineering', 'Review, test and document software alongside engineering teams.'],
+  ['Agents and workflows', 'Multi-step automation that plans, calls tools and hands decisions to people.'],
+  ['Evaluation and quality', 'Golden sets, calibrated judges and cost tracking, so quality is measured, not guessed.'],
+];
+
+export const domains = ['Customer support', 'Finance operations', 'Sales and CRM', 'E-commerce', 'Software engineering', 'Trust and safety'];
