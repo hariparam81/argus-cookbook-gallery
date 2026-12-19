@@ -1,9 +1,12 @@
 # Deploys the static export to GitHub Pages.
-# Manual trigger only: publishing is the Human's action at G4 (REQ-GAL-001, D8).
-# Before the first run: Settings > Pages > Source = GitHub Actions, and set the
-# custom domain cmlabs.harishparam.com (public/CNAME is added at the same time).
+# Runs on every push to main, and by hand from Actions > Run workflow.
+# Needs Settings > Pages > Source = GitHub Actions and the custom domain
+# cmlabs.harishparam.com (matches public/CNAME). The site keeps noindex and the
+# private-preview banner until G4, but anyone with the URL can open it.
 name: Deploy to GitHub Pages
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
