@@ -28,6 +28,7 @@ export default function ReplayPlayer({ replay }) {
 
   return (
     <div className="replay">
+      {replay.mock && <span className="replay-flag">{replay.note}</span>}
       {replay.placeholder && (
         <span className="replay-flag">Placeholder fixture: shows the replay format only. No model was called and nothing here is a result.</span>
       )}

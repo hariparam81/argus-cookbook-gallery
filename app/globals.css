@@ -20,7 +20,7 @@
   --warn-dim: rgba(224, 178, 92, 0.12);
   --radius: 14px;
   --max: 1200px;
-  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 }
 
@@ -192,3 +192,41 @@ footer a { text-decoration: none; color: var(--ink-2); }
 .avatar.photo { width: 72px; height: 72px; border-radius: 16px; object-fit: cover; background: var(--surface-2); border: 1px solid var(--border); }
 .avatar.photo { width: 96px; height: 96px; border-radius: 18px; }
 .person.human .avatar { width: 96px; height: 96px; border-radius: 18px; font-size: 36px; }
+
+/* Recorded mock run (CB-01): dashed warn frame so it never reads as a measured result. */
+.mock { display: grid; gap: 10px; border: 1px dashed rgba(224, 178, 92, 0.45); border-radius: 12px; padding: 10px; background: var(--warn-dim); }
+.mock-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.badge.mock-stamp { color: var(--warn); background: var(--warn-dim); border-color: rgba(224, 178, 92, 0.45); letter-spacing: 0.04em; }
+.mock .metric b { font-family: var(--mono); font-size: 14px; }
+.verdict { display: block; font-style: normal; font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+.verdict.pass { color: var(--bronze); }
+.verdict.fail { color: var(--warn); }
+.mock code { font-size: 12px; color: var(--ink-2); }
+
+/* About: name meaning and the work loop */
+.about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+@media (max-width: 900px) { .about { grid-template-columns: minmax(0, 1fr); } }
+.name-parts { display: grid; gap: 16px; margin: 0; }
+.name-parts div { border-left: 2px solid var(--copper); padding-left: 14px; }
+.name-parts dt { font-weight: 700; color: var(--copper-2); font-size: 18px; }
+.name-parts dd { margin: 4px 0 0; color: var(--ink-2); }
+.loop { margin: 0; display: grid; gap: 10px; justify-items: center; }
+.loop svg { width: 100%; max-width: 460px; height: auto; }
+.loop text { font-family: var(--sans); }
+.loop-name { fill: var(--ink); font-size: 14px; font-weight: 650; }
+.loop-role { fill: var(--ink-3); font-size: 11px; }
+.loop-human { fill: var(--ink); font-size: 20px; font-weight: 750; }
+.loop-sub { fill: var(--ink-2); font-size: 12px; }
+.loop-orbit { fill: var(--ink-3); font-size: 12px; }
+.loop figcaption { text-align: center; max-width: 420px; }
+
+/* What we're building: genres and domains */
+.genres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .genres { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .genres { grid-template-columns: minmax(0, 1fr); } }
+.genre { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; display: grid; gap: 8px; align-content: start; }
+.genre h3 { color: var(--ink); }
+.genre p { color: var(--ink-2); font-size: 15px; }
+.domains { margin-top: 24px; display: grid; gap: 10px; }
+.domains > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip.static { cursor: default; }

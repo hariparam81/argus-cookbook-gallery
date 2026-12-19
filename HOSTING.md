@@ -1,6 +1,6 @@
 # Hosting plan
 
-Nothing here is switched on before the Principal's G4 go.
+Nothing here is switched on before the Human's G4 go.
 
 ## Target
 
@@ -12,9 +12,9 @@ Nothing here is switched on before the Principal's G4 go.
 1. **Repo visibility.** Pages from a private repo needs GitHub Pro (about $4/month). Free option: make this repo public. The site is public either way.
 2. **Pages source.** Settings > Pages > Source: GitHub Actions.
 3. **Custom domain.** Add `public/CNAME` containing `cmlabs.harishparam.com`, and set the same domain in Settings > Pages. Tick "Enforce HTTPS" once the certificate is issued.
-4. **DNS (Cloudflare, see below).** One record: `cmlabs  CNAME  hariparam81.github.io`, proxy off (DNS only). No cost.
-5. **Verify the domain** for the GitHub account (Settings > Pages > Verified domains) so no one else can claim it. Held until G4 (see below).
-6. **Deploy.** Actions > Deploy to GitHub Pages > Run workflow.
+4. **DNS (Cloudflare, see below).** Done: `cmlabs  CNAME  hariparam81.github.io`, DNS only.
+5. **Verify the domain** for the GitHub account. Done 2026-12-19.
+6. **Deploy.** Automatic on every push to main (`public/CNAME` is in place); or Actions > Deploy to GitHub Pages > Run workflow.
 7. **No apex redirect.** harishparam.com and www are the personal site. Link to cmlabs.harishparam.com from it if wanted.
 8. **Before publishing:** set `site.preview = false`, set `site.bookCallUrl`, remove the `robots` noindex in `app/layout.js`, confirm NeoCloudz sign-off on brand use (REQ-GAL-009) and confirmed NeoCloudz rates in `data/pricing.js`.
 
@@ -42,4 +42,4 @@ To take it down: delete the `cmlabs` CNAME. The verification TXT can stay.
 
 ## Until then
 
-hariparam81.github.io/argus-cookbook-gallery/ is not used: anything on Pages is public. Review happens on the private preview.
+The Pages site at cmlabs.harishparam.com is the working preview, redeployed on every push to main. `robots` noindex and the preview banner stay on, so search engines skip it, but anyone with the URL can open it.
