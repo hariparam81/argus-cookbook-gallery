@@ -20,19 +20,20 @@ Nothing here is switched on before the Principal's G4 go.
 
 ## Cloudflare (DNS for harishparam.com)
 
-Checked 2026-12-18 against public DNS. Cloudflare is the DNS host (marek/linda.ns.cloudflare.com).
+Updated 2026-12-19, after the records below were added. Cloudflare is the DNS host (marek/linda.ns.cloudflare.com).
 
 | Name | Type | Content | Proxy |
 |---|---|---|---|
 | harishparam.com | A ×4 | 185.199.108–111.153 (GitHub Pages) | DNS only |
 | www | CNAME | hariparam81.github.io | DNS only |
-| cmlabs | none | | |
+| cmlabs | CNAME | hariparam81.github.io | DNS only |
+| _github-pages-challenge-hariparam81 | TXT | GitHub verification code | n/a |
 | CAA, MX | none | | |
 
 Changes, in order:
 
-1. **At G4, first (exposes nothing; held until G4 by decision of 2026-12-18):** add `TXT  _github-pages-challenge-hariparam81  <code from github.com/settings/pages>`, TTL Auto, then press Verify on GitHub. Keep the record afterwards. It covers cmlabs and every other subdomain, and closes the takeover gap the apex already has by pointing at GitHub.
-2. **At G4, after Pages has the custom domain set:** add `CNAME  cmlabs  hariparam81.github.io`, **DNS only (grey cloud)**, TTL Auto. GitHub then issues the certificate; tick Enforce HTTPS.
+1. **Done 2026-12-19:** `TXT  _github-pages-challenge-hariparam81` added and harishparam.com verified on GitHub. Keep the record. It covers cmlabs and every other subdomain, and closes the takeover gap the apex already has by pointing at GitHub.
+2. **Done 2026-12-19:** `CNAME  cmlabs  hariparam81.github.io`, DNS only, TTL Auto. Remaining at GitHub: set the custom domain in Pages, then tick Enforce HTTPS once the certificate is issued.
 3. **Do not proxy (orange cloud) cmlabs.** If it is ever proxied, set SSL/TLS to Full (strict), never Flexible, or the site loops on redirects.
 4. **CAA:** none today, which is fine. If one is ever added, it must allow `letsencrypt.org` for GitHub's certificate.
 5. **No redirect rules** for harishparam.com or www.
