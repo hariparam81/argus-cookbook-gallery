@@ -8,7 +8,7 @@ export const metadata = {
   // The canonical domain is set up at G4 (HOSTING.md); canonical and social URLs point there.
   metadataBase: new URL(`https://${site.domain}`),
   title: 'Collegium Machina Labs: AI solutions and the NeoCloudz Token Factory Cookbooks',
-  description: 'Collegium Machina Labs builds AI solutions with a team of AI employees and a human who approves every gate. Home of the NeoCloudz Token Factory Cookbooks, built by Collegium Machina Labs.',
+  description: 'Collegium Machina Labs builds AI solutions from scratch with a team of AI employees, under a human as the overall authority. Home of the NeoCloudz Token Factory Cookbooks, built by Collegium Machina Labs.',
   robots: { index: false, follow: false }, // private preview until G4
   icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }] },
   alternates: { canonical: '/' },

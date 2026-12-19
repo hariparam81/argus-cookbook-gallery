@@ -6,7 +6,7 @@ export function PreviewBanner() {
   if (!site.preview) return null;
   return (
     <div className="preview" role="note">
-      Private preview. Not published. No cookbook has a measured run. CB-01 shows a recorded mock run (no model called); every other card is planned. Prices are provisional and costs are estimates.
+      Private preview. Not published.
     </div>
   );
 }
@@ -61,7 +61,7 @@ export function Footer({ variant, root }) {
           <div className="tiny" style={{ marginTop: 6 }}>
             {variant === 'gallery'
               ? 'Cards show measured results only; CB-01 shows a labelled mock run. Pricing is provisional.'
-              : 'An AI company with a human at every gate.'}
+              : 'AI solutions, built from scratch by AI employees.'}
           </div>
         </div>
         <nav aria-label="Footer">
