@@ -1,0 +1,1490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://cmlabs.harishparam.com/">
+<meta property="og:title" content="CM Labs. Serverless inference and Business Solution Accelerators">
+<meta property="og:description" content="CM Labs hosts a catalogue of open weight models for every requirement. Serverless inference to start, dedicated capacity when volume steadies, cookbooks and Business Solution Accelerators for production workloads.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cmlabs.harishparam.com/">
+
+<title>CM Labs. Serverless inference and Business Solution Accelerators</title>
+<meta name="description" content="CM Labs hosts a catalogue of open weight models for every requirement. Serverless inference to start, dedicated capacity when volume steadies, cookbooks and Business Solution Accelerators for production workloads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0C0A09; --panel:#161210; --panel2:#1D1713; --line:#2A2320; --line2:#3A302A;
+  --ink:#F2EDE8; --mut:#B8ABA0; --dim:#8F8074;
+  --copper:#C2703D; --copper-bright:#D97742; --copper-ink:#1C1008;
+  --paper:#F5F1EC; --paper2:#EFE8DF; --paper-ink:#221A14; --paper-mut:#65564A; --paper-line:#DDD2C4;
+  --max:1200px; --r:6px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;font-weight:400;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.label{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--copper-bright);margin:0 0 14px}
+h1,h2,h3,h4{margin:0;font-weight:500;letter-spacing:-.02em;line-height:1.12}
+h2{font-size:32px;line-height:1.15}
+h3{font-size:22px}
+.lead{font-size:18px;color:var(--mut);max-width:720px;margin:16px 0 0}
+p{margin:0}
+section{padding:96px 0}
+.sec-tight{padding-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:4px;border:1px solid transparent;font-size:14.5px;font-weight:500;transition:background .12s,border-color .12s,color .12s;white-space:nowrap}
+.btn-primary{background:var(--copper);color:#FFF7F0}
+.btn-primary:hover{background:var(--copper-bright)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn-ghost:hover{border-color:var(--copper);color:var(--copper-bright)}
+.btn-sm{min-height:38px;padding:7px 14px;font-size:14px}
+.textlink{color:var(--copper-bright);font-weight:500;font-size:15px;display:inline-flex;align-items:center;gap:6px;min-height:36px;transition:color .12s}
+.textlink:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--copper-bright);outline-offset:2px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(12,10,9,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:32px;height:64px}
+.wordmark{font-size:17px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;min-height:44px;white-space:nowrap}
+.wordmark .mark{width:11px;height:11px;border-radius:2px;background:var(--copper);flex:none}
+.nav nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+.nav nav a{padding:9px 13px;color:var(--mut);font-size:15px;font-weight:500;border-radius:4px;min-height:40px;display:inline-flex;align-items:center;transition:color .12s,background .12s}
+.nav nav a:hover{color:var(--ink)}
+.nav nav a.active{color:var(--ink);background:var(--panel2)}
+.nav .signin{margin-left:14px}
+.menu-btn{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line2);border-radius:4px;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--ink)}
+.mobile-menu{display:none;border-top:1px solid var(--line);padding:12px 24px 20px;background:var(--bg)}
+.mobile-menu.on{display:block}
+.mobile-menu a{display:flex;align-items:center;min-height:48px;font-size:16px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--line)}
+.mobile-menu .btn{width:100%;margin-top:16px}
+main{padding-top:64px}
+.view{display:none}
+.view.on{display:block}
+
+/* hero */
+.hero{padding:72px 0 64px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:start}
+.hero-copy{animation:heroIn .32s ease both}
+@keyframes heroIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero h1{font-size:56px;line-height:1.05;font-weight:500;letter-spacing:-.02em}
+.hero h1 .copper{color:var(--copper-bright)}
+.hero .lead{margin-top:22px;max-width:580px}
+.factline{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--mut);line-height:1.7}
+.factline b{color:var(--ink);font-weight:500}
+.panel-box{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panel-head .label{margin:0;color:var(--mut)}
+.mode-switch{display:flex;border:1px solid var(--line2);border-radius:4px;overflow:hidden}
+.mode-switch button{padding:8px 13px;font-size:13px;font-weight:500;color:var(--mut);min-height:38px;transition:background .12s,color .12s}
+.mode-switch button.on{background:var(--copper);color:#FFF7F0}
+.mode-switch button:not(.on):hover{color:var(--ink)}
+.code{padding:18px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.75;color:#D9CBBD;overflow-x:auto;white-space:pre;border-bottom:1px solid var(--line)}
+.code .k{color:var(--copper-bright)} .code .s{color:#E3B27E} .code .c{color:var(--dim)}
+.hero-models{width:100%;border-collapse:collapse;font-size:14px}
+.hero-models th{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:500;text-align:right;padding:12px 18px 8px}
+.hero-models th:first-child{text-align:left}
+.hero-models td{padding:11px 18px;border-top:1px solid var(--line);color:var(--mut);text-align:right;font-variant-numeric:tabular-nums;transition:opacity .16s}
+.hero-models td:first-child{text-align:left;color:var(--ink);font-weight:500}
+.panel-foot{padding:14px 18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--dim);line-height:1.6}
+.panel-foot a{color:var(--copper-bright);font-weight:500}
+.panel-foot a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* facts strip */
+.facts{border-bottom:1px solid var(--line);background:var(--panel)}
+.facts-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:28px 26px 30px;border-right:1px solid var(--line);font-size:15px;color:var(--mut);line-height:1.6}
+.fact:last-child{border-right:0}
+.fact b{display:block;color:var(--ink);font-weight:500;font-size:16px;margin-bottom:6px}
+
+/* generic grids and cards */
+.sec-head{max-width:780px;margin-bottom:44px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:26px;display:flex;flex-direction:column;transition:border-color .12s}
+.card:hover{border-color:var(--line2)}
+.card .label{color:var(--dim);margin-bottom:12px}
+.card h3{font-size:17px;line-height:1.3;margin-bottom:10px}
+.card p{color:var(--mut);font-size:15px}
+.card .facts-list{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:12px}
+.card .facts-list div{font-size:14px;color:var(--mut);line-height:1.55}
+.card .facts-list b{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:500;margin-bottom:3px}
+.card .card-cta{margin-top:auto;padding-top:20px}
+.included{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.included li{color:var(--mut);font-size:14px;padding-left:16px;position:relative;line-height:1.5}
+.included li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:1px;background:var(--copper)}
+.included-label{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-top:18px}
+
+/* deployment ladder */
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ladder .rung{background:var(--panel);padding:28px;display:flex;flex-direction:column}
+.ladder h3{font-size:18px;margin-bottom:10px}
+.ladder p{color:var(--mut);font-size:15px}
+.ladder .card-cta{margin-top:auto;padding-top:20px}
+
+/* split feature */
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
+.split .body-copy p{color:var(--mut);margin-bottom:16px;font-size:16px}
+.split .body-copy p b{color:var(--ink);font-weight:500}
+.note-box{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:26px}
+.note-box h3{font-size:17px;margin-bottom:10px}
+.note-box p{color:var(--mut);font-size:15px}
+
+/* platform / trust lists */
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.spec-item{padding:24px 0;border-top:1px solid var(--line)}
+.spec-item h3{font-size:17px;margin-bottom:8px}
+.spec-item p{color:var(--mut);font-size:15px}
+
+/* light band and tables */
+.light{background:var(--paper);color:var(--paper-ink)}
+.light .lead,.light p{color:var(--paper-mut)}
+.light .label{color:var(--copper)}
+.light .card{background:#FBF8F3;border-color:var(--paper-line)}
+.light .card p,.light .card .facts-list div{color:var(--paper-mut)}
+.light .btn-ghost{color:var(--paper-ink);border-color:#C9BBA6}
+.light .btn-ghost:hover{border-color:var(--copper);color:var(--copper)}
+.table-scroll{overflow-x:auto;border:1px solid var(--paper-line);border-radius:var(--r);background:#FBF8F3;-webkit-overflow-scrolling:touch}
+.table-scroll.dark{border-color:var(--line);background:var(--panel)}
+table.data{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+table.data th{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;text-align:left;padding:14px 16px;border-bottom:1px solid var(--paper-line);color:var(--paper-mut);white-space:nowrap;background:var(--paper2)}
+table.data td{padding:14px 16px;border-bottom:1px solid var(--paper-line);color:var(--paper-mut);vertical-align:top;font-variant-numeric:tabular-nums;line-height:1.5}
+table.data tr:last-child td{border-bottom:0}
+table.data td:first-child{color:var(--paper-ink);font-weight:500}
+table.data td.num,table.data th.num{text-align:right;white-space:nowrap}
+table.data .model-name{color:var(--paper-ink);font-weight:500;white-space:nowrap}
+table.data .sub{display:block;font-size:13px;color:var(--paper-mut);font-weight:400}
+.dark table.data th{background:var(--panel2);border-color:var(--line);color:var(--dim)}
+.dark table.data td{border-color:var(--line);color:var(--mut)}
+.dark table.data td:first-child{color:var(--ink)}
+.group-row td{background:var(--paper2);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--paper-ink);font-weight:500;padding:10px 16px}
+.rate-note{font-size:13.5px;color:var(--paper-mut);margin-top:14px;line-height:1.6}
+.dark .rate-note,.rate-note.on-dark{color:var(--dim)}
+.notes-list{margin:28px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 48px}
+.notes-list li{font-size:14.5px;color:var(--paper-mut);padding-left:16px;position:relative;line-height:1.6}
+.notes-list li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:1px;background:var(--copper)}
+
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
+.filters button{min-height:40px;padding:8px 15px;border-radius:4px;border:1px solid var(--line2);color:var(--mut);font-size:14px;font-weight:500;transition:background .12s,color .12s,border-color .12s}
+.filters button:hover{color:var(--ink)}
+.filters button.on{background:var(--copper);border-color:var(--copper);color:#FFF7F0}
+.light .filters button{border-color:#C9BBA6;color:var(--paper-mut)}
+.light .filters button:hover{color:var(--paper-ink)}
+.light .filters button.on{background:var(--copper);border-color:var(--copper);color:#FFF7F0}
+.filter-count{font-size:14px;color:var(--dim);margin:-12px 0 20px}
+.light .filter-count{color:var(--paper-mut)}
+
+/* faq */
+.faq{max-width:840px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{padding:20px 4px;font-weight:500;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--copper-bright);font-size:22px;font-weight:400;flex:none;line-height:1}
+.faq details[open] summary::after{content:"\2013"}
+.faq details p{color:var(--mut);margin:0 4px 22px;max-width:720px;font-size:15.5px}
+.light .faq details{border-color:var(--paper-line)}
+.light .faq details p{color:var(--paper-mut)}
+
+/* page hero */
+.pagehero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
+.pagehero h1{font-size:40px;line-height:1.1;max-width:820px}
+.crumb{font-size:14px;color:var(--dim);margin-bottom:20px}
+.crumb a{color:var(--copper-bright);font-weight:500;padding:4px 0}
+.crumb a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* studio engagements */
+.engagement{border-top:1px solid var(--line);padding:40px 0;display:grid;grid-template-columns:280px 1fr;gap:56px}
+.engagement:last-of-type{border-bottom:1px solid var(--line)}
+.engagement h3{font-size:22px;margin-bottom:14px}
+.engagement .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px 44px}
+.engagement .cols div b{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:500;margin-bottom:6px}
+.engagement .cols div p{color:var(--mut);font-size:15px}
+
+/* docs */
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.doc-item{padding:26px 0;border-top:1px solid var(--line)}
+.doc-item h3{font-size:18px;margin-bottom:8px}
+.doc-item p{color:var(--mut);font-size:15px;margin-bottom:10px}
+
+/* estimator */
+.estimator{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:14px;font-weight:500;margin-bottom:7px}
+.field .help{font-size:13.5px;color:var(--paper-mut);margin-top:6px;line-height:1.5}
+.field input,.field select,.field textarea{width:100%;min-height:46px;border-radius:4px;border:1px solid #C9BBA6;background:#FBF8F3;color:var(--paper-ink);padding:10px 13px;font:inherit;font-size:15px}
+.field textarea{min-height:110px;resize:vertical}
+.est-out{border:1px solid var(--paper-line);border-radius:var(--r);background:#FBF8F3;padding:26px}
+.est-out .total{font-size:32px;font-weight:500;letter-spacing:-.02em;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.est-out table{width:100%;border-collapse:collapse;font-size:14px;margin-top:16px}
+.est-out td{padding:9px 0;border-top:1px solid var(--paper-line);color:var(--paper-mut);font-variant-numeric:tabular-nums}
+.est-out td:last-child{text-align:right;color:var(--paper-ink)}
+
+/* forms */
+.form-wrap{max-width:680px}
+.form-card{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:36px;margin-top:40px}
+.form-card .field label{color:var(--ink)}
+.form-card .field .help{color:var(--dim)}
+.form-card .field input,.form-card .field select,.form-card .field textarea{border-color:var(--line2);background:var(--bg);color:var(--ink)}
+.data-note{border:1px solid var(--line2);border-left:3px solid var(--copper);border-radius:4px;padding:16px 18px;color:var(--mut);font-size:15px;margin-top:28px;line-height:1.6}
+.data-note b{color:var(--ink);font-weight:500}
+.consent{font-size:14px;color:var(--dim);margin:6px 0 22px}
+.mock-note{font-size:13px;color:var(--dim);margin-top:16px}
+.confirmation{display:none;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel);padding:36px;margin-top:40px;scroll-margin-top:88px}
+.confirmation.on{display:block}
+.confirmation h3{font-size:22px;margin-bottom:12px}
+.confirmation p{color:var(--mut)}
+
+/* closing + footer */
+.closing{border-top:1px solid var(--line);text-align:left}
+.closing h2{max-width:640px}
+footer{border-top:1px solid var(--line);padding:64px 0 40px;background:var(--bg)}
+.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:40px}
+.foot .wordmark{margin-bottom:14px}
+.foot p{color:var(--dim);font-size:14px;line-height:1.65;max-width:320px}
+.foot h4{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:500;margin:4px 0 14px}
+.foot a{display:block;color:var(--mut);font-size:14.5px;padding:5px 0;min-height:32px;transition:color .12s}
+.foot a:hover{color:var(--copper-bright)}
+.foot-bottom{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px;line-height:1.7;max-width:860px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,4,3,.74)}
+.modal.on{display:flex}
+.modal-box{background:var(--panel2);border:1px solid var(--line2);border-radius:var(--r);max-width:520px;width:100%;padding:32px;position:relative}
+.modal-box h3{font-size:20px;margin-bottom:12px;padding-right:36px}
+.modal-box p{color:var(--mut);font-size:15px;margin-bottom:14px}
+.modal-close{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:4px;border:1px solid var(--line2);color:var(--mut);font-size:18px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .36s ease,transform .36s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-copy{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition-duration:.01ms !important}
+}
+
+@media(max-width:1020px){
+  .grid4{grid-template-columns:1fr 1fr}
+  .ladder{grid-template-columns:1fr 1fr}
+  .facts-grid{grid-template-columns:1fr 1fr}
+  .fact{border-bottom:1px solid var(--line)}
+  .foot{grid-template-columns:1fr 1fr 1fr}
+}
+@media(max-width:860px){
+  section{padding:64px 0}
+  .hero{padding:48px 0 56px}
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero h1{font-size:36px}
+  h2{font-size:26px}
+  .pagehero{padding:48px 0 40px}
+  .pagehero h1{font-size:30px}
+  .grid3,.grid2,.split,.spec-grid,.doc-grid,.estimator{grid-template-columns:1fr}
+  .split{gap:32px}
+  .engagement{grid-template-columns:1fr;gap:20px}
+  .notes-list{grid-template-columns:1fr}
+  .nav nav{display:none}
+  .menu-btn{display:flex}
+}
+@media(max-width:560px){
+  .wrap{padding:0 18px}
+  .ladder,.grid4,.facts-grid{grid-template-columns:1fr}
+  .fact{border-right:0}
+  .foot{grid-template-columns:1fr 1fr}
+  .engagement .cols{grid-template-columns:1fr}
+  .form-card,.confirmation{padding:26px 20px}
+  .code{font-size:12.5px;padding:16px;white-space:pre-wrap;word-break:break-word}
+  table.data th{white-space:normal}
+  .hero-models th,.hero-models td{padding-left:12px;padding-right:12px}
+  table.data td:first-child,table.data th:first-child{position:sticky;left:0;background:#FBF8F3;z-index:1}
+  .dark table.data td:first-child,.dark table.data th:first-child{background:var(--panel)}
+  .group-row td:first-child{background:var(--paper2)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="#home" data-nav="home"><span class="mark"></span>CM Labs</a>
+    <nav aria-label="Primary">
+      <a href="#cookbooks" data-nav="cookbooks">Cookbooks</a>
+      <a href="#studio" data-nav="studio">Studio</a>
+      <a href="#models" data-nav="models">Models</a>
+      <a href="#pricing" data-nav="pricing">Pricing</a>
+      <a href="#docs" data-nav="docs">Docs</a>
+      <a href="#request" data-nav="request" class="signin">Sign in</a>
+      <a class="btn btn-primary btn-sm" href="#request" data-nav="request" style="margin-left:14px">Request access</a>
+    </nav>
+    <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#cookbooks" data-nav="cookbooks">Cookbooks</a>
+    <a href="#studio" data-nav="studio">Studio</a>
+    <a href="#models" data-nav="models">Models</a>
+    <a href="#pricing" data-nav="pricing">Pricing</a>
+    <a href="#docs" data-nav="docs">Docs</a>
+    <a href="#request" data-nav="request">Sign in</a>
+    <a class="btn btn-primary" href="#request" data-nav="request">Request access</a>
+  </div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<div class="view on" id="view-home">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="label">Serverless inference and Business Solution Accelerators</p>
+        <h1>Inference you can build on.<br><span class="copper">Solutions you can ship.</span></h1>
+        <p class="lead">We host a catalogue of open weight models for every requirement, on serverless endpoints you can start with today and dedicated capacity for when volume steadies. Cookbooks give you a working application for common jobs. Accelerators package those jobs for production. You prove quality and cost on your own data before you commit to either.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#request" data-nav="request">Request access</a>
+          <a class="btn btn-ghost" href="#cookbooks" data-nav="cookbooks">Explore cookbooks</a>
+        </div>
+        <p class="factline">A model for every requirement &middot; Context from 128K to 1M &middot; OpenAI compatible API &middot; <b>Your data is never used to train models</b></p>
+      </div>
+      <div class="panel-box" aria-label="CM Labs API pricing panel">
+        <div class="panel-head">
+          <p class="label">CM Labs API &middot; Serverless</p>
+          <div class="mode-switch" role="group" aria-label="Pricing mode">
+            <button class="on" data-mode="standard">Standard</button>
+            <button data-mode="flex">Flex-Batch</button>
+            <button data-mode="priority">Priority</button>
+          </div>
+        </div>
+        <div class="code"><span class="k">from</span> openai <span class="k">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="s">"https://api.cmlabs.example/v1"</span>,
+    api_key=<span class="s">"..."</span>,
+)
+response = client.chat.completions.create(
+    model=<span class="s">"glm-5.3-flash"</span>,
+    messages=[{
+        <span class="s">"role"</span>: <span class="s">"user"</span>,
+        <span class="s">"content"</span>: <span class="s">"Classify this ticket: ..."</span>,
+    }],
+)</div>
+        <table class="hero-models">
+          <thead><tr><th>Model</th><th>Context</th><th>Input / output per 1M tokens</th></tr></thead>
+          <tbody id="hero-model-rows"></tbody>
+        </table>
+        <p class="panel-foot">Rates dated 30 December 2026. Flex-Batch runs at 50% of Standard with longer completion times. Priority runs at 1.25x to 1.5x Standard by model. <a href="#pricing" data-nav="pricing">See full pricing</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts"><div class="wrap facts-grid">
+    <div class="fact"><b>A catalogue of models for every requirement.</b>Reasoning and coding at the top end. Vision for documents. Embeddings and rerank for search. Speech where the input is audio.</div>
+    <div class="fact"><b>Cookbooks you can run today.</b>Each one states its model configuration and what 1,000 runs cost.</div>
+    <div class="fact"><b>Business Solution Accelerators ready to deploy.</b>The application arrives assembled. So do the evaluation set and the deployment configuration.</div>
+    <div class="fact"><b>One API from first call to private deployment.</b>Serverless to start, dedicated or reserved capacity as volume grows.</div>
+  </div></div>
+
+  <section class="reveal">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Deployment</p>
+        <h2>One API, four ways to run it</h2>
+        <p class="lead">Every model in the catalogue sits behind the same OpenAI compatible API. What changes between modes is capacity and scheduling, and therefore price. Your application code stays as it is. You change a model identifier or an endpoint.</p>
+      </div>
+      <div class="ladder" id="ladder"></div>
+    </div>
+  </section>
+
+  <section class="sec-tight reveal">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Business Solution Accelerators</p>
+        <h2>Complete solutions, assembled before you start</h2>
+        <p class="lead">Prebuilt AI solutions for specific business problems, deployed on CM Labs inference. Each accelerator arrives assembled. Application, model configuration and evaluation set are in the package, along with the deployment configuration for the workload. Your team tailors it to your data. You prove it on your own samples. Scaling later to dedicated capacity does not mean rewriting the application.</p>
+      </div>
+      <div class="grid3" id="accelerator-cards"></div>
+      <p style="margin-top:32px;color:var(--mut);max-width:820px">Start with a cookbook to run the workload yourself, or book a call to deploy the accelerator with our team. Partners can deliver accelerators to their clients under the same evaluation and deployment standard.</p>
+    </div>
+  </section>
+
+  <section class="sec-tight reveal">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Cookbooks</p>
+        <h2>Runnable starting points, priced before you run them</h2>
+        <p class="lead">Each cookbook is a working application for one job. The card states the model configuration and the cost basis, with sample input and expected output. Run it on serverless inference. Swap the model identifier to compare quality against cost. The code carries over when you move to an accelerator.</p>
+      </div>
+      <div class="grid3" id="home-cookbooks"></div>
+      <div class="cta-row"><a class="btn btn-ghost" href="#cookbooks" data-nav="cookbooks">Browse all cookbooks</a></div>
+    </div>
+  </section>
+
+  <section class="sec-tight reveal">
+    <div class="wrap split">
+      <div>
+        <p class="label">Prove</p>
+        <h2>Prove quality and cost on your data before you commit</h2>
+        <div class="cta-row"><a class="btn btn-primary" href="#book" data-nav="book">Book a call</a></div>
+      </div>
+      <div class="body-copy">
+        <p>Prove is a fixed scope evaluation of one workload, run on your samples. You approve the labelled set and the scoring rules. We run the configuration against it and report quality alongside latency and cost per successful task, priced at catalogue rates. The evaluation set and the report are yours to keep, whichever way you decide afterwards.</p>
+        <p><b>What you receive:</b> a scored report showing passes and failures. It prices 1,000 tasks and each successful task at dated rates. It recommends a model and a deployment mode, with the trade offs written down. Failure modes get their own section, with the review points we think you need.</p>
+        <p><b>What Prove is not:</b> it is not a production deployment, it does not include integration with your systems, and results on your samples do not guarantee results on future data.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-tight reveal">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Studio</p>
+        <h2>Studio takes a proven workload into production</h2>
+        <p class="lead">Studio is the delivery team behind the accelerators. We adapt the package to your data and your systems. A pilot runs with your users before anything scales. Afterwards your team can operate it, or we operate it with you under a managed agreement.</p>
+      </div>
+      <div class="grid2">
+        <article class="card">
+          <h3 style="font-size:18px">Migration sprint</h3>
+          <p>Move a workload off a closed model, or off another provider, onto open weight models here. We map your prompts and API calls first. Then both configurations run against the same evaluation set, so quality and cost can be compared before cutover. Your existing endpoint stays live until you approve the switch. The rollback path is documented before traffic moves.</p>
+          <div class="card-cta"><a class="textlink" href="#book" data-nav="book">Book a call &rarr;</a></div>
+        </article>
+        <article class="card">
+          <h3 style="font-size:18px">Optimisation review</h3>
+          <p>A measured review of a workload already in production. We look at model choice first, then context size and caching. Some traffic usually belongs on Flex-Batch. Each recommendation states the expected saving and the quality risk, plus how it will be verified. Anything that fails evaluation is reported as failed. It does not ship.</p>
+          <div class="card-cta"><a class="textlink" href="#book" data-nav="book">Book a call &rarr;</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-tight reveal">
+    <div class="wrap split">
+      <div>
+        <p class="label">Partners</p>
+        <h2>Deliver accelerators to your clients</h2>
+        <div class="cta-row"><a class="btn btn-ghost" href="#book" data-nav="book">Book a call</a></div>
+      </div>
+      <div class="body-copy">
+        <p>Agencies and MSPs can deliver Business Solution Accelerators to their clients, under the same evaluation standard we use ourselves. Capacity is billed through CM Labs. The client relationship stays yours, and so does the integration work. We supply the accelerator and the platform, with second line support for platform components.</p>
+        <p>Partner terms are agreed per partner. That includes margin and where support responsibility sits. Partner delivery does not include CM Labs staff working under your brand unless that is stated in your agreement.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-tight reveal">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Platform</p>
+        <h2>The parts production traffic actually needs</h2>
+        <p class="lead">An endpoint alone is not a platform. These are the controls that sit around it, stated with their boundaries.</p>
+      </div>
+      <div class="spec-grid" id="platform-grid"></div>
+      <div class="cta-row"><a class="btn btn-ghost" href="#docs" data-nav="docs">Read the platform docs</a></div>
+    </div>
+  </section>
+
+  <section class="sec-tight reveal">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Trust and controls</p>
+        <h2>Your data is not used to train models</h2>
+        <p class="lead">That is the starting point, not a contract footnote. Prompts and outputs from your account are never used to train or fine tune any model. Retention terms then depend on the model and the deployment mode, and they are stated per model on the Models page.</p>
+      </div>
+      <div class="spec-grid" id="trust-grid"></div>
+      <div class="cta-row"><a class="btn btn-ghost" href="#docs" data-nav="docs">Read the docs</a></div>
+    </div>
+  </section>
+
+  <section class="light reveal">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Pricing</p>
+        <h2>Published rates, dated, with the trade offs stated</h2>
+        <p class="lead">Serverless inference is priced per 1M tokens. Cached input is priced separately where a model supports it. Flex-Batch halves the Standard rate in exchange for longer completion times. Priority costs more, between 1.25x and 1.5x Standard depending on the model. Dedicated endpoints are priced per GPU hour. Reserved throughput is quoted per commitment, and private deployment per environment.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="data" style="min-width:0">
+          <thead><tr><th>Example model</th><th class="num">Input per 1M tokens</th><th class="num">Output per 1M tokens</th></tr></thead>
+          <tbody>
+            <tr><td>GLM-5.3 Flash</td><td class="num">$0.15</td><td class="num">$0.50</td></tr>
+            <tr><td>DeepSeek V4.1 Flash 1214</td><td class="num">$0.30</td><td class="num">$1.20</td></tr>
+            <tr><td>Kimi K3.1 Pro</td><td class="num">$2.00</td><td class="num">$10.00</td></tr>
+            <tr><td>Dedicated endpoints, A10G 24GiB</td><td class="num" colspan="2">$1.21 per GPU-hour</td></tr>
+            <tr><td>Dedicated endpoints, H100 80GB</td><td class="num" colspan="2">$5.49 per GPU-hour</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="rate-note">Rates dated 30 December 2026 and subject to change. Your agreement confirms the rates that apply to your account.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="#pricing" data-nav="pricing">See full pricing</a></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <div class="sec-head"><p class="label">Questions</p><h2>Questions</h2></div>
+      <div class="faq" id="home-faq"></div>
+    </div>
+  </section>
+
+  <section class="closing sec-tight reveal" style="padding-bottom:96px">
+    <div class="wrap">
+      <h2>Start with a cookbook. Scale to a solution.</h2>
+      <p class="lead">Request access and run the catalogue on serverless inference. Or book a call, and we will scope an accelerator, a Prove evaluation or dedicated capacity with you.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#request" data-nav="request">Request access</a>
+        <a class="btn btn-ghost" href="#book" data-nav="book">Book a call</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= COOKBOOKS ================= -->
+<div class="view" id="view-cookbooks">
+  <div class="pagehero"><div class="wrap">
+    <p class="label">Cookbooks</p>
+    <h1>Cookbooks</h1>
+    <p class="lead">Runnable applications for the workloads product teams ship first. Each card states the input and the output. It also states the model configuration, and what 1,000 runs cost at rates dated 30 December 2026. Run one on serverless inference. Change the model identifier to compare quality against cost. The same code becomes the starting point for a Business Solution Accelerator.</p>
+  </div></div>
+  <section style="padding-top:56px">
+    <div class="wrap">
+      <div class="filters" id="cookbook-filters" role="group" aria-label="Filter cookbooks"></div>
+      <div class="grid3" id="cookbook-cards"></div>
+      <p style="margin-top:40px;color:var(--mut);max-width:820px">A cookbook proves the workload runs. An accelerator packages it for production, evaluation and review queues included. Book a call to scope one, or request access and run the cookbook first.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#request" data-nav="request">Request access</a>
+        <a class="btn btn-ghost" href="#book" data-nav="book">Book a call</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= COOKBOOK DETAIL ================= -->
+<div class="view" id="view-cookbook-detail">
+  <div class="pagehero"><div class="wrap">
+    <p class="crumb"><a href="#cookbooks" data-nav="cookbooks">Cookbooks</a> / <span id="detail-crumb">Document Classification and Routing</span></p>
+    <p class="label" id="detail-label">Classification &middot; Serverless and Flex-Batch</p>
+    <h1 id="detail-title">Document Classification and Routing</h1>
+    <p class="lead" id="detail-lead"></p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#request" data-nav="request">Request access</a>
+      <a class="btn btn-ghost" href="#book" data-nav="book">Book a call</a>
+    </div>
+  </div></div>
+  <section style="padding-top:56px">
+    <div class="wrap">
+      <div class="spec-grid" id="detail-body" style="max-width:1000px"></div>
+      <div class="cta-row" style="margin-top:40px">
+        <a class="btn btn-primary" href="#request" data-nav="request">Request access to run this cookbook</a>
+        <a class="btn btn-ghost" href="#book" data-nav="book">Book a call to scope the accelerator</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= STUDIO ================= -->
+<div class="view" id="view-studio">
+  <div class="pagehero"><div class="wrap">
+    <p class="label">Studio</p>
+    <h1>Studio</h1>
+    <p class="lead">Studio adapts cookbooks and accelerators to your data and your systems. We prove the workload on your samples first. Production comes after that, with your team involved throughout. Every engagement has a fixed scope and named deliverables. Work outside the scope is quoted before it starts. It is not absorbed silently.</p>
+  </div></div>
+  <section style="padding-top:24px">
+    <div class="wrap">
+      <div id="studio-engagements"></div>
+      <p style="margin-top:44px;color:var(--mut);max-width:820px">Not sure which engagement fits? Book a call and bring the workload. Current cost helps, and so does the quality bar you need to meet. We will tell you which scope applies. If none does, we will say so.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="#book" data-nav="book">Book a call</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= MODELS ================= -->
+<div class="view" id="view-models">
+  <div class="pagehero"><div class="wrap">
+    <p class="label">Models</p>
+    <h1>Models</h1>
+    <p class="lead">We host a catalogue of models for every requirement. Flagship reasoning for hard problems. Small fast models where volume matters more than depth. Vision for documents, embeddings and rerank for search, speech where the input is audio. Each model lists the context length we serve, its deployment modes, its price per 1M tokens and its data retention terms. Served context can be shorter than a model native maximum, and the table shows what you actually get. Prices are Standard serverless rates dated 30 December 2026. Flex-Batch halves the Standard rate where a Flex-Batch identifier is offered. Priority runs at 1.25x to 1.5x Standard, depending on the model.</p>
+    <div class="data-note"><b>Your data is not used to train models, on any model in this catalogue.</b> Zero data retention is available on eligible models and modes. The retention column shows where ZDR applies, where terms are confirmed per account, and where a model runs on third party infrastructure.</div>
+  </div></div>
+  <section class="light" style="padding-top:64px">
+    <div class="wrap">
+      <div class="filters" id="model-filters" role="group" aria-label="Filter models"></div>
+      <p class="filter-count" id="model-count"></p>
+      <div class="table-scroll">
+        <table class="data" style="min-width:1080px">
+          <thead><tr>
+            <th>Role</th><th>Model</th><th>Context</th><th>Modalities</th><th>Modes</th>
+            <th class="num">Input</th><th class="num">Cached input</th><th class="num">Output</th><th>Data retention</th>
+          </tr></thead>
+          <tbody id="model-rows"></tbody>
+        </table>
+      </div>
+      <p class="rate-note">Rates dated 30 December 2026 and subject to change. Cached input applies where a model supports prompt caching and your request reuses a cached prefix. Not published means no cached rate is offered for that model on this page. Prices are USD per 1M tokens unless the row states another unit.</p>
+      <h3 style="margin-top:48px;font-size:20px">Licence and retention notes</h3>
+      <ul class="notes-list" id="model-notes"></ul>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#request" data-nav="request">Request access</a>
+        <a class="btn btn-ghost" href="#book" data-nav="book">Book a call for dedicated capacity</a>
+      </div>
+      <p class="rate-note">Request access to run these models, or book a call for dedicated capacity.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PRICING ================= -->
+<div class="view" id="view-pricing">
+  <div class="pagehero"><div class="wrap">
+    <p class="label">Pricing</p>
+    <h1>Pricing</h1>
+    <p class="lead">Published rates, with the trade offs stated next to them. Serverless is priced per 1M tokens and dedicated endpoints per GPU hour. Reserved throughput is quoted per commitment. Private deployment is quoted per environment. Rates are dated 30 December 2026 and subject to change. Your agreement confirms the rates that apply to your account.</p>
+  </div></div>
+
+  <section style="padding-top:56px;padding-bottom:0">
+    <div class="wrap">
+      <div class="grid4" id="offer-cards"></div>
+    </div>
+  </section>
+
+  <section class="light" style="margin-top:96px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Modes</p>
+        <h2>What each mode gives up</h2>
+      </div>
+      <div class="table-scroll">
+        <table class="data" style="min-width:900px">
+          <thead><tr><th>Mode</th><th>Price effect</th><th>Latency effect</th><th>Availability effect</th><th>What you give up</th></tr></thead>
+          <tbody id="mode-rows"></tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" style="margin-top:80px">
+        <p class="label">Model rates</p>
+        <h2>Model rate table, grouped by role</h2>
+        <p class="lead">Standard serverless rates in USD per 1M tokens, dated 30 December 2026. Flex-Batch prices are 50% of the Standard input and output rates, on separate Flex-Batch model identifiers. Priority prices are 1.25x to 1.5x Standard by model. The exact Priority multiplier for your models is confirmed at account setup.</p>
+      </div>
+      <div class="filters" id="pricing-filters" role="group" aria-label="Filter rate table"></div>
+      <div class="table-scroll">
+        <table class="data" style="min-width:760px">
+          <thead><tr><th>Model</th><th>Context</th><th class="num">Input</th><th class="num">Cached input</th><th class="num">Output</th></tr></thead>
+          <tbody id="pricing-rows"></tbody>
+        </table>
+      </div>
+      <p class="rate-note">Rates dated 30 December 2026 and subject to change. Cached input applies where a model supports prompt caching. Not published means no cached rate is offered for that model on this page.</p>
+
+      <div class="sec-head" style="margin-top:80px">
+        <p class="label">Dedicated endpoints</p>
+        <h2>Dedicated GPU rates</h2>
+      </div>
+      <div class="table-scroll">
+        <table class="data" style="min-width:640px">
+          <thead><tr><th>GPU</th><th>Memory</th><th class="num">Rate per GPU-hour</th><th>Billing</th></tr></thead>
+          <tbody>
+            <tr><td>A10G</td><td>24GiB</td><td class="num">$1.21</td><td>Per minute per ready replica</td></tr>
+            <tr><td>L4</td><td>24GiB</td><td class="num">$1.70</td><td>Per minute per ready replica</td></tr>
+            <tr><td>H100</td><td>80GB</td><td class="num">$5.49</td><td>Per minute per ready replica</td></tr>
+            <tr><td>H200</td><td>141GiB</td><td class="num">$7.50</td><td>Per minute per ready replica</td></tr>
+            <tr><td>B200</td><td>180GB</td><td class="num">$9.29</td><td>Per minute per ready replica</td></tr>
+            <tr><td>B300</td><td>270GB</td><td class="num">By quote</td><td>Term and capacity agreed per contract</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="rate-note">Large models need multi-GPU replicas. Endpoint cost is the GPU rate times GPUs per replica times ready replicas. Idle replicas bill while ready. Scale to zero stops billing where it is enabled, and the first request afterwards waits for the replica to load. Service levels and support terms for dedicated capacity sit in your agreement. Rates dated 30 December 2026.</p>
+
+      <div class="sec-head" style="margin-top:80px">
+        <p class="label">Cost estimator</p>
+        <h2>Estimate your monthly cost</h2>
+        <p class="lead">Enter expected input and output tokens, pick a model and a mode, and the estimator applies the dated catalogue rates. Cached input share and Flex-Batch share can be set separately, because both move the total more than most teams expect. The estimator shows its arithmetic line by line. It is an estimate from your volumes, not a quote.</p>
+      </div>
+      <div class="estimator">
+        <div>
+          <div class="field"><label for="est-model">Model</label><select id="est-model"></select></div>
+          <div class="field"><label for="est-input">Input tokens per month, in millions</label><input id="est-input" type="number" min="0" step="any" value="100"></div>
+          <div class="field"><label for="est-output">Output tokens per month, in millions</label><input id="est-output" type="number" min="0" step="any" value="20"></div>
+          <div class="field"><label for="est-cached">Cached share of input, percent</label><input id="est-cached" type="number" min="0" max="100" step="any" value="0"><p class="help" id="est-cached-help"></p></div>
+          <div class="field"><label for="est-flex">Flex-Batch share of volume, percent</label><input id="est-flex" type="number" min="0" max="100" step="any" value="0"><p class="help">Flex-Batch runs at 50% of Standard with longer completion times. The remaining volume is priced at Standard.</p></div>
+        </div>
+        <div class="est-out" aria-live="polite">
+          <p class="label" style="color:var(--copper)">Estimated monthly cost</p>
+          <div class="total" id="est-total">$0.00</div>
+          <p style="font-size:14px;color:var(--paper-mut)" id="est-summary"></p>
+          <table id="est-lines"></table>
+          <p class="rate-note">Rates dated 30 December 2026. Dedicated crossover is shown where a replica running steadily beats per token pricing. Book a call and Studio can model the crossover from your usage records.</p>
+        </div>
+      </div>
+
+      <div class="sec-head" style="margin-top:80px">
+        <p class="label">Accelerators</p>
+        <h2>Accelerator pricing</h2>
+        <p class="lead">Accelerators are priced as fixed scope engagements rather than list price items. Scope depends on your data and your integrations, so a list price would be fiction. Prove is quoted before work starts. Pilot and managed operation are quoted per accelerator, against the integration list. Inference usage is metered separately at catalogue or dedicated rates. Service cost and inference cost arrive as two lines, so you can see both.</p>
+      </div>
+      <div class="cta-row"><a class="btn btn-primary" href="#book" data-nav="book">Book a call to scope an accelerator</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><p class="label">Pricing questions</p><h2>Pricing questions</h2></div>
+      <div class="faq" id="pricing-faq"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= DOCS ================= -->
+<div class="view" id="view-docs">
+  <div class="pagehero"><div class="wrap">
+    <p class="label">Docs</p>
+    <h1>Documentation</h1>
+    <p class="lead">Everything needed to run the catalogue and choose a deployment mode. Evaluation and data handling have their own guides. Start with the quickstart. Read modes and evaluation before you send production traffic.</p>
+  </div></div>
+  <section style="padding-top:24px">
+    <div class="wrap">
+      <div class="doc-grid" id="doc-grid"></div>
+      <p style="margin-top:44px;color:var(--mut);max-width:820px">Cannot find an answer? Contact support with your account and the model identifier. A request ID helps more than a description. Do not send production data in a support message.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= REQUEST ACCESS ================= -->
+<div class="view" id="view-request">
+  <section style="padding-top:72px">
+    <div class="wrap form-wrap">
+      <p class="label">Request access</p>
+      <h2 style="font-size:40px">Request access</h2>
+      <p class="lead">Tell us what you are building and which models you want to run. Requests are reviewed for capacity and fit. You then get account setup steps, or a clear no with the reason.</p>
+      <div class="data-note"><b>Your data is not used to train models.</b> Zero data retention is available on eligible models and modes, shown per model in the catalogue. Tell us in the form if ZDR is a requirement and we will confirm eligibility for your models before setup.</div>
+      <form class="form-card" id="request-form">
+        <div class="field"><label for="ra-name">Full name</label><input id="ra-name" required autocomplete="name"></div>
+        <div class="field"><label for="ra-email">Work email</label><input id="ra-email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="ra-company">Company</label><input id="ra-company" required autocomplete="organization"></div>
+        <div class="field"><label for="ra-site">Website or product link, optional</label><input id="ra-site" type="url" placeholder="https://"></div>
+        <div class="field"><label for="ra-building">What are you building?</label><textarea id="ra-building" required></textarea><p class="help">One or two sentences. Name the workload, for example ticket classification or invoice extraction.</p></div>
+        <div class="field"><label for="ra-models">Models of interest</label><input id="ra-models"><p class="help">Pick from the catalogue, or write not sure yet.</p></div>
+        <div class="field"><label for="ra-volume">Expected monthly volume</label><input id="ra-volume"><p class="help">Requests or tokens per month. A range is fine.</p></div>
+        <div class="field"><label for="ra-mode">Deployment mode</label>
+          <select id="ra-mode"><option>Serverless</option><option>Dedicated</option><option>Reserved</option><option>Private</option><option>Not sure yet</option></select></div>
+        <div class="field"><label for="ra-retention">Data retention requirement</label>
+          <select id="ra-retention"><option>Zero data retention required</option><option>Standard retention acceptable</option><option>Not sure yet</option></select>
+          <p class="help">Your data is never used to train models. ZDR eligibility depends on the model and mode, and we confirm it before account setup.</p></div>
+        <p class="consent">We use these details to review your request and contact you about CM Labs. We do not sell your details.</p>
+        <button class="btn btn-primary" type="submit" style="width:100%">Request access</button>
+        <p class="mock-note">Design mock. This form does not send or store anything.</p>
+      </form>
+      <div class="confirmation" id="request-confirmation" role="status">
+        <h3>Request received</h3>
+        <p>Thank you. Your request is in the review queue. If capacity and fit line up, we reply to your work email with account setup steps, including the retention terms for your models. If we cannot help, we reply and say why. Do not send production data until your agreement states those terms.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= BOOK A CALL ================= -->
+<div class="view" id="view-book">
+  <section style="padding-top:72px">
+    <div class="wrap form-wrap">
+      <p class="label">Book a call</p>
+      <h2 style="font-size:40px">Book a call</h2>
+      <p class="lead">Book a call to scope an accelerator or a Prove evaluation. Dedicated capacity, migration and partner delivery start the same way. Bring the workload. Current cost helps if you have it, and so does the quality bar you need to meet.</p>
+      <div class="data-note"><b>Your data is not used to train models.</b> If zero data retention is a requirement, say so in the workload description and we will scope only models and modes where ZDR is available.</div>
+      <form class="form-card" id="book-form">
+        <div class="field"><label for="bc-name">Full name</label><input id="bc-name" required autocomplete="name"></div>
+        <div class="field"><label for="bc-email">Work email</label><input id="bc-email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="bc-company">Company</label><input id="bc-company" required autocomplete="organization"></div>
+        <div class="field"><label for="bc-topic">Topic</label>
+          <select id="bc-topic">
+            <option>Business Solution Accelerator</option><option>Prove evaluation</option>
+            <option>Dedicated or reserved capacity</option><option>Private deployment</option>
+            <option>Migration</option><option>Optimisation review</option>
+            <option>Partner delivery</option><option>Other</option>
+          </select></div>
+        <div class="field"><label for="bc-workload">Workload description</label><textarea id="bc-workload" required></textarea><p class="help">What goes in, what should come out, and which systems it must work with. Mention it here if zero data retention is required.</p></div>
+        <div class="field"><label for="bc-current">Current setup, optional</label><textarea id="bc-current" style="min-height:80px"></textarea><p class="help">Provider and model today, monthly volume, and monthly cost if known.</p></div>
+        <div class="field"><label for="bc-times">Preferred times</label><input id="bc-times"><p class="help">Two or three windows with your time zone.</p></div>
+        <p class="consent">We use these details to schedule the call and prepare for it. We do not sell your details.</p>
+        <button class="btn btn-primary" type="submit" style="width:100%">Book a call</button>
+        <p class="mock-note">Design mock. This form does not send or store anything.</p>
+      </form>
+      <div class="confirmation" id="book-confirmation" role="status">
+        <h3>Call request received</h3>
+        <p>Thank you. We reply to your work email with a calendar invitation or proposed times. If your topic is outside our scope, we say so before the call rather than during it.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="wordmark" href="#home" data-nav="home"><span class="mark"></span>CM Labs</a>
+        <p>CM Labs runs open weight models for product teams. Serverless inference to start. Dedicated capacity when volume steadies. Prebuilt accelerators for the workloads in between.</p>
+      </div>
+      <div><h4>Product</h4>
+        <a href="#pricing" data-nav="pricing">Serverless inference</a>
+        <a href="#pricing" data-nav="pricing">Dedicated endpoints</a>
+        <a href="#pricing" data-nav="pricing">Reserved throughput</a>
+        <a href="#pricing" data-nav="pricing">Private deployment</a>
+        <a href="#models" data-nav="models">Models</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+      </div>
+      <div><h4>Solutions</h4>
+        <a href="#home" data-nav="home">Business Solution Accelerators</a>
+        <a href="#cookbooks" data-nav="cookbooks">Cookbooks</a>
+        <a href="#studio" data-nav="studio">Prove</a>
+        <a href="#studio" data-nav="studio">Migration</a>
+        <a href="#studio" data-nav="studio">Optimisation</a>
+      </div>
+      <div><h4>Resources</h4>
+        <a href="#docs" data-nav="docs">Docs</a>
+        <a href="#docs" data-nav="docs">Quickstart</a>
+        <a href="#docs" data-nav="docs">API reference</a>
+        <a href="#docs" data-nav="docs">Evaluation guide</a>
+        <a href="#" data-info="changelog">Changelog</a>
+        <a href="#" data-info="status">Status</a>
+        <a href="#docs" data-nav="docs">Support</a>
+      </div>
+      <div><h4>Company</h4>
+        <a href="#home" data-nav="home">About</a>
+        <a href="#studio" data-nav="studio">Studio</a>
+        <a href="#home" data-nav="home">Partners</a>
+        <a href="#" data-info="security">Security</a>
+        <a href="#" data-info="legal">Legal</a>
+        <a href="#book" data-nav="book">Contact</a>
+        <a href="https://argus.harishparam.com" target="_blank" rel="noopener">Argus</a>
+      </div>
+    </div>
+    <p class="foot-bottom">Rates on this site are dated 30 December 2026 and are subject to change. Copyright 2026 CM Labs.</p>
+  </div>
+</footer>
+
+<div class="modal" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-title">
+  <div class="modal-box">
+    <button class="modal-close" id="info-close" aria-label="Close">&times;</button>
+    <h3 id="info-title"></h3>
+    <p id="info-body"></p>
+    <a class="btn btn-ghost btn-sm" href="#docs" data-nav="docs" id="info-docs">Read the docs</a>
+  </div>
+</div>
+
+<script>
+/* ---------- data, from the approved copy file ---------- */
+var HERO_MODELS = [
+  {name:"Kimi K3.1 Pro", ctx:"1M", standard:"$2.00 / $10.00", flex:"$1.00 / $5.00", priority:"$3.00 / $15.00"},
+  {name:"GLM-5.4", ctx:"1M", standard:"$1.40 / $4.40", flex:"$0.70 / $2.20", priority:"$1.75 / $5.50"},
+  {name:"MiniMax M3.1 Flash", ctx:"1M", standard:"$0.15 / $0.60", flex:"$0.075 / $0.30", priority:"$0.225 / $0.90"}
+];
+
+var LADDER = [
+  {t:"Standard serverless", cta:"request", ctaLabel:"Request access",
+   p:"Pay per token for shared capacity. This is where most product traffic starts, because volume can move around without a capacity plan behind it. You give up guaranteed throughput at peak. Rate limits apply by account and model, and are raised on request after a usage review."},
+  {t:"Flex-Batch", cta:"request", ctaLabel:"Request access",
+   p:"Pay 50% of Standard rates for work that can wait. Use it for bulk classification or document processing. Overnight jobs suit it well. So do embedding runs. You give up completion time. Requests use a separate Flex-Batch model identifier, may queue during busy periods, and are not suited to interactive traffic."},
+  {t:"Priority", cta:"request", ctaLabel:"Request access",
+   p:"Pay 1.25x to 1.5x Standard, by model, for capacity ahead of Standard traffic. Use it where response time is visible to your customers. You give up the lowest unit cost. Priority improves scheduling position. It is not a latency guarantee, and contractual latency terms are agreed on dedicated or reserved capacity."},
+  {t:"Dedicated endpoints", cta:"book", ctaLabel:"Book a call",
+   p:"Pay per GPU hour for capacity allocated to your account. Suits steady volume. Latency becomes predictable, and you can configure the model yourself. You give up pay per token simplicity. A ready replica bills per minute whether it is busy or idle, and scale to zero stops billing where that option is enabled for your endpoint. Published examples start at $1.21 per GPU-hour."},
+  {t:"Reserved throughput", cta:"book", ctaLabel:"Book a call",
+   p:"Commit to a term for guaranteed capacity at a quoted rate. Suits workloads where you already know the floor of demand. You give up flexibility. Reserved capacity is billed for the commitment term whether it is used or not, and overage runs on Standard or Priority terms as agreed in your contract."},
+  {t:"Private deployment", cta:"book", ctaLabel:"Book a call",
+   p:"Run endpoints inside your cloud account or network boundary, with your identity, logging, and data controls. Built for regulated data or a strict network policy. You give up same day setup. Private deployment is scoped and priced per environment, and your team owns the cloud account it runs in."}
+];
+
+var ACCELERATORS = [
+  {t:"Document Classification and Routing",
+   p:"Classify documents and tickets at volume, into categories you define. Every label carries a confidence score. Anything below your threshold goes to a person. Product teams use it where downstream automation needs labels it can trust.",
+   inc:["classification application and API","model configuration for serverless and batch modes","evaluation set structure and scoring report","confidence thresholds and review queue design","deployment configuration and cost controls"]},
+  {t:"Invoice and Document Extraction",
+   p:"Pull structured fields out of invoices and business documents. Each field is checked against your rules. Exceptions go to review with the source document attached. It feeds the accounts payable system you already run. It does not replace it.",
+   inc:["document intake and extraction application","vision and text model configuration","field schema, validation rules, and exception handling","evaluation set structure and accuracy report","integration points for finance and operations systems"]},
+  {t:"Customer Support Resolution",
+   p:"Answer customer questions from your approved knowledge base. Every answer cites its source. Low confidence questions go to your support team with the conversation attached. It sits alongside your existing support platform.",
+   inc:["support application with cited answers","knowledge base indexing and retrieval configuration","handoff rules and conversation logging","evaluation set structure and quality report","deployment configuration for serverless or dedicated endpoints"]}
+];
+
+var COOKBOOKS = [
+  {id:"classification", cat:"Classification", label:"Classification \u00b7 Serverless and Flex-Batch", modes:["serverless","flex"],
+   t:"Document Classification and Routing",
+   outcome:"Classify documents and tickets into your own categories. Every label carries a confidence score. Low confidence items go to human review.",
+   input:"Text or document files, plus your category list with definitions.",
+   output:"Category, confidence score, and routing decision per item, as JSON.",
+   model:"Qwen3.5 9B on Standard for interactive use, Flex-Batch for bulk runs. GLM-5.3 Flash configuration included for comparison.",
+   cost:"At 800 input tokens and 50 output tokens per item, about $0.15 per 1,000 items on Standard and about $0.07 per 1,000 on Flex-Batch, at Qwen3.5 9B rates of $0.17 / $0.25 per 1M tokens. Your documents will differ. The cookbook includes a token counter so you can price your own volume."},
+  {id:"extraction", cat:"Extraction", label:"Extraction \u00b7 Serverless and Dedicated", modes:["serverless","dedicated"],
+   t:"Invoice and Document Extraction",
+   outcome:"Pull structured fields out of invoices and business documents. Each field is checked against your rules. Exceptions go to review with the source attached.",
+   input:"Invoice PDFs or images, plus your field schema and validation rules.",
+   output:"Structured fields as JSON, a validation result per field, and an exception list for review.",
+   model:"Nemotron 3.5 Super VL for vision extraction, with a text routing step for documents that already carry a text layer.",
+   cost:"At 2,000 input tokens and 300 output tokens per document, about $0.45 per 1,000 documents at Nemotron 3.5 Super VL rates of $0.15 / $0.50 per 1M tokens. Page count and image resolution change the token count. The cookbook reports tokens per document so you can price your own files."},
+  {id:"support", cat:"Support", label:"Support \u00b7 Serverless and Dedicated", modes:["serverless","dedicated"],
+   t:"Customer Support Resolution",
+   outcome:"Answer customer questions from your approved knowledge base, with a citation on every answer. Low confidence questions hand off to your support team.",
+   input:"Customer question, plus your knowledge base indexed with Qwen3 Embedding 8B and reranked with Qwen3 Reranker 8B.",
+   output:"Answer with citations, confidence score, and a handoff decision with conversation context.",
+   model:"GLM-5.3 Flash for answers, Qwen3 Embedding 8B for indexing, Qwen3 Reranker 8B for retrieval ranking.",
+   cost:"At 3,000 input tokens and 400 output tokens per resolution, about $0.65 per 1,000 resolutions at GLM-5.3 Flash rates of $0.15 / $0.50 per 1M tokens, plus embedding and rerank usage priced on the Models page. Longer knowledge passages raise input tokens."},
+  {id:"conversation", cat:"Conversation", label:"Conversation \u00b7 Flex-Batch and Serverless", modes:["flex","serverless"],
+   t:"Conversation Summary and Quality Review",
+   outcome:"Transcribe calls, then summarise each one against your template. Quality scoring quotes its evidence from the transcript, so a reviewer can check the score in seconds.",
+   input:"Audio files or existing transcripts, plus your summary template and quality checklist.",
+   output:"Transcript, structured summary, quality scores with quoted evidence, and flagged moments for review.",
+   model:"Whisper large-v3-turbo for transcription. GLM-5.3 Flash handles summary and scoring. Flex-Batch configuration included for overnight call volumes.",
+   cost:"A 10 minute call costs about $0.002 to transcribe at $0.0002 per audio minute. Summary and scoring at 4,000 input tokens and 500 output tokens adds about $0.85 per 1,000 calls at GLM-5.3 Flash rates. Total for 1,000 ten minute calls is about $2.85 before Flex-Batch discounts on the text steps. Where speech translation is required, Whisper large-v3 is available on dedicated endpoints by agreement."},
+  {id:"search", cat:"Search", label:"Search \u00b7 Serverless and Private", modes:["serverless","private"],
+   t:"Enterprise Knowledge Search",
+   outcome:"Search across your documents and tickets, with ranked results and cited answers. Access rules follow the permissions you already have.",
+   input:"Your document collection with permission metadata, plus a user question.",
+   output:"Ranked passages with sources, and a cited answer where the passages support one. Where they do not, the cookbook returns the passages and says so.",
+   model:"Qwen3 Embedding 8B for indexing, Qwen3 Reranker 8B for ranking, GLM-5.4 for cited answers.",
+   cost:"At 2,000 input tokens and 300 output tokens per question, about $4.12 per 1,000 questions at GLM-5.4 rates of $1.40 / $4.40 per 1M tokens, plus embedding and rerank usage. The GLM-5.3 Flash configuration answers the same question for about $0.45 per 1,000, with quality differences shown in the evaluation report."},
+  {id:"code", cat:"Code", label:"Code \u00b7 Serverless and Dedicated", modes:["serverless","dedicated"],
+   t:"Code Review and Modernization",
+   outcome:"Review pull requests against your standards. Legacy code gets explained before anyone changes it. Modernization steps come with evidence linked to the files involved.",
+   input:"Repository access or diff files, plus your review standards and target patterns.",
+   output:"Review comments with file references, explanations of existing behaviour, and a sequenced modernization plan for human approval.",
+   model:"Qwen4-35B-A3B for review and explanation. A Kimi K3.1 Pro configuration is included for large repository work.",
+   cost:"At 8,000 input tokens and 1,000 output tokens per review, about $0.84 per 1,000 reviews at Qwen4-35B-A3B rates of $0.06 / $0.36 per 1M tokens. Repository wide work uses more input tokens and is priced from the token counter in the cookbook."}
+];
+
+var PLATFORM = [
+  ["APIs you already know","The primary interface is OpenAI compatible chat completions. Embeddings, rerank and transcription follow the same pattern. Anthropic Messages and OpenAI Responses compatibility are documented per model where offered, with differences listed rather than glossed over. Migrating from OpenAI or another provider usually starts with a base URL and model identifier change. Prove checks what else your workload depends on before you rely on that."],
+  ["Structured outputs and tool calling","Models that support JSON schema constrained output say so in the catalogue, per model. Tool calling support is listed the same way. A model without either is not quietly substituted. The API returns an error you can act on."],
+  ["SDKs","Official Python and TypeScript clients wrap the same API, with typed responses and retry handling built in. Anything that speaks the OpenAI client interface can point at our base URL. SDK versions and supported runtimes are listed in the docs, with a changelog when they change."],
+  ["Routing and fallback","You can name a primary model and a fallback for defined failure conditions. Fallback only fires on the conditions you set. Every response records which model actually served it, so a silent downgrade cannot hide in your logs. Cross provider fallback is not offered. If our capacity fails, the status page says so."],
+  ["Observability","Every request returns token counts and latency. Usage is broken down by project, API key and model in the dashboard. Request logs can be exported to your own systems. Tracing identifiers pass through to your observability stack where you send them."],
+  ["Guardrails","Input and output filtering can be enabled per project, with rules you configure and review. Guardrails reduce known classes of bad output. They do not guarantee it, and the docs say where they stop. Accelerator review queues remain the control for decisions that matter."],
+  ["Keys, projects and quotas","API keys are scoped to projects, each with its own budget cap and rate limits. Concurrency limits are stated per account and raised on request after a usage review. Keys can be rotated or revoked without downtime for the rest of the project."],
+  ["Batch completion","Flex-Batch jobs report progress through the API. A webhook can notify your system on completion or failure, signed so you can verify it came from us. Idempotency keys are supported on job submission, so a retried request does not create a duplicate job or a duplicate bill."],
+  ["Errors and retries","Error responses carry a code, a message and a request ID. Rate limit responses state when to retry. The SDKs back off with jitter by default. Server errors are safe to retry on idempotent requests, and the docs mark which calls those are."],
+  ["Model versions","Model identifiers are pinned to a served configuration. When a configuration changes, the changelog records it with a date. Deprecation follows a published policy: notice in the changelog and by email to affected accounts, a migration path to the successor model, and a period where both run. The exact notice period is stated in your agreement. A model you depend on does not change underneath you without warning."],
+  ["Status and incidents","A public status page carries endpoint health and incident history. Incidents are posted there first, with updates as facts change. Post incident notes state cause and corrective action in plain terms."],
+  ["Try before you commit","A playground runs catalogue models against your own prompts once access is granted. Trial credit for evaluation is agreed during account setup, sized to the workload you are proving. It is not an open signup offer, and the amount is confirmed in writing."],
+  ["Cost estimation","A pricing calculator on the Pricing page estimates monthly cost from token volume, mode and model mix. It uses the dated catalogue rates and shows its arithmetic. Cookbook cards carry the same arithmetic per 1,000 runs."],
+  ["Bring your own model","Custom weights can be served on dedicated endpoints as a scoped, paid engagement. We assess the model, size the replicas and agree support boundaries before anything runs. Fine tuning is also white glove and paid, scoped per engagement. There is no self-serve fine tuning product, and we will not pretend otherwise. Book a call."]
+];
+
+var TRUST = [
+  ["Zero data retention","ZDR is available on eligible models and deployment modes. Eligibility is shown against each model in the catalogue, so you can see it before you build. On a ZDR configuration, prompts and outputs are not stored after the response is returned."],
+  ["Dedicated and private deployments","These can be configured so prompts and outputs are not stored at all. Logging is then limited to what your own configuration records. Private deployment runs inside your cloud account, under your identity and network controls."],
+  ["Models on third party infrastructure","A small part of the catalogue is served on third party infrastructure. Those models are identified in the catalogue, with their retention terms stated before production use. We do not claim one retention rule for the whole catalogue, because that would not be true."],
+  ["What is confirmed in writing","Region, subprocessors and the retention terms for the models you use are confirmed in your agreement before production data moves. Do not send production data until that agreement is in place."],
+  ["Spend controls","Budget caps can be set per API key or per project. At the cap, requests stop or alert, depending on how you configure it. Flex-Batch and Priority use separate model identifiers. A workload cannot drift into a higher priced mode by accident."],
+  ["Human review","Every accelerator ships with confidence thresholds and a review queue. Low confidence output goes to a person, with the source material attached. You set the threshold. The evaluation report shows what each setting does to quality and to review volume."],
+  ["Support boundary","Platform support covers the endpoints and model serving. Billing questions sit with us as well. Your application logic and integrations remain yours, unless a Studio agreement says otherwise. Support hours and response targets belong in your agreement. They are not marketing copy."],
+  ["Audit logs","Account actions are logged: key creation and revocation, budget changes, retention setting changes, and who made them. Logs export to your systems. Retention of audit logs is stated in your agreement."],
+  ["Data processing agreement","A DPA is available for accounts processing personal data, covering roles, subprocessors and deletion duties. It is agreed before production data moves, not after. Where your regulator needs specific clauses, raise them during scoping so we can say plainly whether we can meet them."],
+  ["Deletion and export","You can export your usage records, evaluation sets and configuration at any time. On request we delete account data that is not required for billing or legal records, and confirm deletion in writing. What must be retained, and for how long, is stated in your agreement."]
+];
+
+var HOME_FAQ = [
+  ["Which models can I run?","We host a catalogue of models for every requirement, from flagship reasoning down to small fast models for classification. Vision, embeddings, rerank and speech are in there too. The Models page lists each one with its context length, deployment modes and retention terms. If the model you need is missing, ask. Dedicated endpoints can serve configurations agreed during scoping."],
+  ["How does billing work?","Serverless usage is metered per token and billed monthly in arrears. Dedicated endpoints bill per minute for each ready replica. Reserved throughput bills for the commitment term, used or not. Every account can set budget caps per key or per project."],
+  ["Can I move from serverless to dedicated later?","Yes. The API does not change. You change the endpoint and, where needed, the model identifier. Cookbooks and accelerators are configured for both modes, and Studio can run the evaluation again on the dedicated configuration before cutover."],
+  ["What happens to my data?","It is never used to train models. Zero data retention is available on eligible models and deployment modes, and eligibility is shown per model in the catalogue. Dedicated and private deployments can be set up so prompts and outputs are not stored. Where a model runs on third party infrastructure, the catalogue says so and states its terms before production use."],
+  ["Do accelerators replace our existing systems?","No. Accelerators complement the systems you already run. Invoice extraction feeds your accounts payable process. Support resolution works alongside your support platform and hands off to your team. Integration points are listed in each accelerator scope."],
+  ["How fast can I start?","Access is by request while capacity is allocated deliberately. Once approved, account setup is an API key, a budget cap and a first call. The quickstart prices a workload before you scale it. Trial credit for evaluation is agreed at setup."],
+  ["What happens when a model is retired?","You get notice through the changelog and by email, a successor model to evaluate, and a period where both run. Identifiers are pinned to served configurations, so a retirement is a planned migration rather than a surprise. Notice periods are stated in your agreement."],
+  ["Can I bring my own weights, or fine tune?","Yes, as scoped paid work on dedicated capacity. There is no self-serve fine tuning. Book a call and we will assess the model and the support boundary before quoting."],
+  ["What support is included?","Platform support covers the endpoints and model serving. Billing sits with us too. Application support comes with a Studio or managed agreement. Support tiers, hours and response targets are set in your agreement, with the boundary between platform and application stated in writing."]
+];
+
+var STUDIO = [
+  {t:"Prove",
+   scope:"Fixed scope evaluation of one workload on your samples, using a cookbook or accelerator configuration.",
+   inputs:"A labelled sample set you approve, your scoring rules, and the quality and cost thresholds that matter to your product.",
+   deliv:"A scored report with pass and failure examples. Costs per 1,000 tasks and per successful task, at dated catalogue rates. A model and deployment recommendation with the trade offs written down. A failure mode list, with the human review points we recommend.",
+   time:"Scoped per workload. The schedule is confirmed in writing before work starts and depends on sample readiness. Prove does not include production integration."},
+  {t:"Pilot",
+   scope:"A working deployment of one accelerator for a defined user group or traffic slice, integrated with the systems named in the scope.",
+   inputs:"Access to the named systems, a pilot user group, and an owner on your team for decisions during the pilot.",
+   deliv:"The application deployed on serverless or dedicated capacity, integrated with the systems named in the scope. An evaluation report on pilot traffic. An operating runbook covering thresholds and review queues, plus budget caps and escalation.",
+   time:"Scoped per accelerator and integration list. Pilot success criteria are agreed before deployment, and the pilot ends with a written go or no go recommendation."},
+  {t:"Managed operation",
+   scope:"We operate a deployed accelerator with you. Monitoring sits with us, along with threshold tuning. Model updates are evaluated before release, never swapped in silently. Quality and cost are reported monthly.",
+   inputs:"Production traffic, review capacity for low confidence items, and approval for model or threshold changes.",
+   deliv:"A monthly report covering quality and review volume, with latency and cost per successful task. Model update proposals arrive with evaluation evidence. Platform incidents are handled under your agreement.",
+   time:"Monthly agreement after a pilot. Managed operation covers the accelerator and platform components named in the agreement. Your systems of record and your support team remain yours."},
+  {t:"Migration sprint",
+   scope:"Move one workload from a closed model or another inference provider to open weight models on CM Labs.",
+   inputs:"Current prompts, API usage records, and an evaluation set that represents production traffic.",
+   deliv:"A side by side evaluation on the same samples, current against target. The API changes are listed explicitly. Cutover comes with a rollback path. Costs for both configurations are compared at dated rates.",
+   time:"Scoped per workload. Your existing endpoint stays live until you approve cutover. Migration does not promise identical output. It promises a measured comparison before you decide."},
+  {t:"Optimisation review",
+   scope:"An evidence based review of a running workload. Model choice and context size are the usual suspects. Caching and Flex-Batch eligibility follow. Deployment mode gets checked last, once the cheaper fixes are priced.",
+   inputs:"Usage records, current configuration, and an evaluation set for verifying changes.",
+   deliv:"Ranked recommendations, each with an expected saving and a quality risk. Verification method is stated for every one. Recommendations tested during the review come with results. Anything rejected on quality grounds is listed, with the evidence.",
+   time:"Scoped per workload. Savings are reported from evaluation and usage data, not guaranteed in advance."},
+  {t:"Partner delivery",
+   scope:"Agencies and MSPs deliver accelerators to their clients on CM Labs inference. The evaluation standard is the same one we work to ourselves.",
+   inputs:"Client relationship, integration team, and first line support for your client.",
+   deliv:"The accelerator package with its deployment configuration. Platform access on serverless or dedicated capacity. Second line support for platform components. The evaluation standard and report format, ready for client work.",
+   time:"Partner terms are agreed before the first client engagement. Margin and support boundaries are part of that conversation, not an afterthought."}
+];
+
+/* role, model, context, modalities, modes, input, cached, output, retention, group, tags, numeric rates */
+var ZDR_DED = "ZDR eligible on dedicated. Serverless terms per account";
+var TERMS = "Terms confirmed per account";
+var MODELS = [
+  ["Flagship coding and agents","Kimi K3.1 Pro","1M","Text, image","Serverless, dedicated","$2.00","$0.20","$10.00",ZDR_DED,"Reasoning",["reasoning","coding","vision"],2,0.2,10],
+  ["Flagship reasoning","DeepSeek V4 Pro 0813","1M","Text","Serverless, dedicated","$1.32","$0.132","$3.96",ZDR_DED,"Reasoning",["reasoning"],1.32,0.132,3.96],
+  ["General and coding","GLM-5.4","1M","Text, image, video","Serverless, dedicated","$1.40","$0.26","$4.40",ZDR_DED,"Coding and agents",["reasoning","coding","vision"],1.4,0.26,4.4],
+  ["Fast general, multimodal","DeepSeek V4.1 Flash 1214","1M","Text, image","Serverless","$0.30","$0.006","$1.20",TERMS,"General and fast",["vision"],0.3,0.006,1.2],
+  ["Fast general","GLM-5.3 Flash","1M","Text, image","Serverless, dedicated","$0.15","$0.03","$0.50",ZDR_DED,"General and fast",["vision"],0.15,0.03,0.5],
+  ["Fast coding and agents","MiniMax M3.1 Flash","1M","Text, image, video","Serverless, dedicated","$0.15","$0.015","$0.60",ZDR_DED,"Coding and agents",["coding","vision"],0.15,0.015,0.6],
+  ["Efficient multimodal agent","Qwen4-35B-A3B","1M","Text, image, video","Serverless, dedicated","$0.06","$0.003","$0.36","ZDR eligible","Coding and agents",["coding","vision"],0.06,0.003,0.36],
+  ["Small vision and classification","Qwen3.5 9B","256K","Text, image","Serverless, dedicated","$0.17","Not published","$0.25",ZDR_DED,"Vision and documents",["vision"],0.17,null,0.25],
+  ["Vision and documents","Nemotron 3.5 Super VL","256K","Text, image, video","Serverless, dedicated","$0.15","$0.02","$0.50",ZDR_DED,"Vision and documents",["vision"],0.15,0.02,0.5],
+  ["Fast small text","Nemotron 3.5 Lightning 30B A3B","256K","Text","Serverless, dedicated","$0.05","$0.01","$0.20",ZDR_DED,"General and fast",[],0.05,0.01,0.2],
+  ["Open reasoning","gpt-oss-120b","128K","Text","Serverless, dedicated","$0.15","Not published","$0.60",ZDR_DED,"Reasoning",["reasoning"],0.15,null,0.6],
+  ["General multimodal","Muse Glimmer 1.5 30B","1M","Text, image, video","Serverless, dedicated","$0.30","$0.04","$1.20","ZDR eligible","General and fast",["vision"],0.3,0.04,1.2],
+  ["Embeddings","Qwen3 Embedding 8B","32K","Text to vector","Serverless, dedicated","$0.01","n/a","n/a",TERMS,"Embeddings, rerank, speech and image",["embeddings"],null,null,null],
+  ["Rerank","Qwen3 Reranker 8B","32K","Query and document to score","Serverless, dedicated","$0.05 per 1M tokens","n/a","n/a",TERMS,"Embeddings, rerank, speech and image",["embeddings"],null,null,null],
+  ["Speech to text","Whisper large-v3-turbo","Audio","Audio to text","Serverless, dedicated","$0.0002 per audio minute","n/a","n/a","ZDR eligible","Embeddings, rerank, speech and image",["speech"],null,null,null],
+  ["Open multimodal","Gemma 4 31B IT","256K","Text, image","Serverless, dedicated","$0.20","Not published","$0.40","ZDR eligible","General and fast",["vision"],0.2,null,0.4],
+  ["General and coding","Mistral Small 4","256K","Text, image","Serverless, dedicated","$0.15","Not published","$0.60",TERMS,"Coding and agents",["coding","vision"],0.15,null,0.6],
+  ["Fast omnimodal","MiMo-V2.6-Flash","1M","Text, image, video, audio","Serverless, dedicated","$0.14","$0.003","$0.28","ZDR eligible","General and fast",["vision","speech"],0.14,0.003,0.28],
+  ["Image generation","FLUX.2 klein 4B","n/a","Text to image, image editing","Serverless, dedicated","$0.014 per 1024x1024 image","n/a","n/a","ZDR eligible","Embeddings, rerank, speech and image",["image"],null,null,null],
+  ["Text to speech","Kokoro-82M","n/a","Text to audio","Serverless, dedicated","$4.00 per 1M characters","n/a","n/a",TERMS,"Embeddings, rerank, speech and image",["speech"],null,null,null]
+];
+
+var MODEL_NOTES = [
+  "Your data is never used to train or fine tune a model. This applies across the catalogue, including models served on third party infrastructure.",
+  "ZDR eligible means zero data retention can be enabled for that model on the modes shown. Prompts and outputs are then not stored after the response is returned.",
+  "Terms confirmed per account means retention depends on your deployment mode and agreement. Dedicated and private deployments can be configured so prompts and outputs are not stored.",
+  "Third party served models are identified in the table. Their retention terms are stated in your agreement before production use, and ZDR may not be available on those models.",
+  "Model licences differ. Some carry commercial conditions or revenue thresholds for model-as-a-service use. The licence covering your use is confirmed during account setup, before production traffic.",
+  "Region and subprocessors are confirmed per account in your agreement.",
+  "Served precision can differ by deployment mode. Quantization is disclosed per model identifier in the docs, because a lower price at lower precision is not the same product. Where precision affects quality, Prove evaluates the exact configuration you would run.",
+  "Structured outputs and tool calling support are listed per model in the catalogue data behind this table. If a model does not support them, the API says so rather than approximating.",
+  "Model identifiers are pinned to served configurations. Configuration changes and retirements are announced in the changelog with dates, successor models and migration guidance. Notice periods are stated in your agreement.",
+  "Text retrieval uses the Qwen3 embedding and reranker pair above. Where documents carry images or scanned pages, multimodal embedding and reranking are scoped during Prove, with the model and rate confirmed before production.",
+  "Benchmarks, where we publish them, state the dataset, the scoring rule, the configuration served and the date. Provider benchmark figures are labelled as provider figures. They do not guarantee throughput or quality on your workload, which is what Prove is for.",
+  "A model listed for dedicated deployment still needs capacity allocation. Large models need multi-GPU replicas, and dedicated pricing is quoted per configuration."
+];
+
+var OFFERS = [
+  {t:"Serverless inference", cta:"request", ctaLabel:"Request access",
+   p:"The fast start, and the right home for variable volume.",
+   facts:[["Billing","Per 1M tokens, monthly in arrears"],["Commitment","None"],["Starting rate","$0.05 input / $0.20 output per 1M tokens on Nemotron 3.5 Lightning 30B A3B"]]},
+  {t:"Dedicated endpoints", cta:"book", ctaLabel:"Book a call",
+   p:"For steady volume, where latency needs to be predictable.",
+   facts:[["Billing","Per minute per ready replica, priced per GPU hour"],["Commitment","None for on demand replicas, term pricing by quote"],["Starting rate","$1.21 per GPU-hour for A10G 24GiB. Idle replicas bill while ready. Scale to zero stops billing where enabled."]]},
+  {t:"Reserved throughput", cta:"book", ctaLabel:"Book a call",
+   p:"For demand with a known floor.",
+   facts:[["Billing","Quoted rate for a commitment term, billed whether used or not"],["Commitment","Term agreed per contract"],["Overage","Runs on Standard or Priority terms as agreed"]]},
+  {t:"Private deployment", cta:"book", ctaLabel:"Book a call",
+   p:"Built for regulated data or a strict network policy.",
+   facts:[["Billing","Scoped per environment"],["Commitment","Per agreement"],["Setup","Your team owns the cloud account. Setup is scheduled, not same day."]]}
+];
+
+var MODE_ROWS = [
+  ["Standard","Catalogue rate per 1M tokens","Interactive","Shared capacity, rate limits by account and model","Guaranteed throughput at peak"],
+  ["Flex-Batch","50% of Standard","Longer completion, may queue","Best effort scheduling on a separate model identifier","Completion time. Not for interactive traffic"],
+  ["Priority","1.25x to 1.5x Standard by model","Scheduled ahead of Standard","Improved scheduling position","Lowest unit cost. Priority is not a latency guarantee"],
+  ["Dedicated","Per GPU hour, billed per minute per ready replica","Predictable, sized by replica count","Capacity allocated to your account","Pay per token simplicity. Idle replicas bill while ready"],
+  ["Reserved","Quoted term rate","Agreed in contract","Guaranteed capacity for the term","Flexibility. Billed whether used or not"],
+  ["Private","Scoped per environment","Depends on your environment","Runs in your cloud account or network boundary","Same day setup and fully managed operation"]
+];
+
+var PRICING_FAQ = [
+  ["Are these rates final?","Rates are dated 30 December 2026 and subject to change. Before production traffic, your agreement confirms the rates and rate limits that apply to your account."],
+  ["What is cached input pricing?","Where a model supports prompt caching, repeated prompt prefixes are billed at the cached input rate instead of the full input rate. Cached rates are listed per model. Not published means no cached rate is offered for that model on this page."],
+  ["Why is Flex-Batch cheaper?","Flex-Batch work is scheduled when capacity allows, on separate model identifiers, with longer completion times. You trade completion time for price. Interactive traffic belongs on Standard or Priority."],
+  ["What does a dedicated endpoint cost in practice?","GPU rate, times GPUs per replica, times ready replicas, billed per minute. At low volume a single H100 replica running all month costs more than serverless. At steady high volume it costs less. Studio can model the crossover from your usage records."],
+  ["Is there a trial?","Evaluation credit is agreed during account setup and sized to the workload you are proving. There is no open signup and no standing free tier. If a trial credit will not settle the question, Prove evaluates the workload on your samples for a fixed scope fee."],
+  ["Is zero data retention included in the price?","ZDR is a configuration on eligible models and modes, not a separate product. Eligibility is shown per model on the Models page. Your data is never used to train models, with or without ZDR. Dedicated and private deployments can be configured so prompts and outputs are not stored, and that configuration is agreed during scoping."],
+  ["What is not included?","Taxes are extra. So are your own cloud account costs on private deployment. Integration work outside an agreed Studio scope is quoted separately, and support stops at the boundary in your agreement. Accelerator scopes list included integrations by name, so there is no guessing."]
+];
+
+var DOCS = [
+  ["Quickstart","Create an API key and set a budget cap. Then make your first chat completion call with an OpenAI compatible client. A token counter example shows how to price a workload before scaling it.","Read the quickstart"],
+  ["API compatibility","Chat completions sit alongside embeddings, rerank and transcription endpoints. Schemas and error codes are documented per endpoint, including where behaviour differs from the OpenAI API. Compatibility is documented feature by feature. It is not claimed in general.","API reference"],
+  ["Models and modes","Identifiers for Standard, Flex-Batch and Priority, with served context lengths and cached input behaviour. Also covers moving a workload to a dedicated endpoint without changing application code.","Models and modes"],
+  ["Evaluation guide","How to build a labelled evaluation set and score a configuration against it. Per category results come first. Thresholds and review queues are then set from that evidence. The Prove report format is included.","Evaluation guide"],
+  ["Deployment","Dedicated endpoint sizing, including replica and scale to zero behaviour. Reserved throughput terms and private deployment requirements are covered here. So are the identity and network controls your team owns in each mode.","Deployment guide"],
+  ["Structured outputs and tool calling","Which models support JSON schema constrained output, which support tool calling, and what errors look like when a model supports neither. Includes validation examples for extraction workloads.","Structured outputs"],
+  ["Routing, fallback and retries","How to name a fallback model for defined failure conditions, how responses record the model that served them, idempotency keys for batch submission, webhook signing for completion notices, and the retry behaviour built into the SDKs.","Reliability guide"],
+  ["Observability and audit logs","Token and latency reporting per request, usage breakdowns by project and key, log export, tracing identifiers, and the audit log covering key, budget and retention changes.","Observability"],
+  ["Guardrails","Per project input and output filtering, rule configuration, and the limits of what filtering can promise.","Guardrails"],
+  ["Model versions and deprecation","How identifiers pin to served configurations, where configuration changes are announced, and the deprecation policy with successor migration guidance.","Changelog and deprecation policy"],
+  ["SDKs","Python and TypeScript clients, supported runtimes, and how to point an existing OpenAI client at our base URL. Migration notes cover the differences that usually bite: model identifiers, cached input behaviour and error shapes.","SDKs and migration"],
+  ["Data retention and zero data retention","Your data is not used to train models. This guide explains how ZDR is enabled on eligible models, what is stored when ZDR is off, and how dedicated or private deployments are configured so prompts and outputs are not stored. Models served on third party infrastructure are listed with their terms. Retention settings are visible per API key, so an auditor can check them without asking us.","Data retention and ZDR"],
+  ["Support boundary","What platform support covers, where accelerator support starts, and what remains with your team. Budget caps and alerts are documented here as well.","Trust and support"]
+];
+
+var DETAIL_EXTRA = {
+  classification: {
+    lead:"Classify documents and tickets into your own categories, with a confidence score on every label. Run it interactively on Standard. For bulk work, Flex-Batch runs at half the Standard rate.",
+    sections:[
+      ["What it does","The cookbook takes a document plus your category definitions. It returns one category with a confidence score, then applies your routing rules. Above threshold, the label is accepted. Below it, the item goes to review. Categories you mark sensitive always escalate, whatever the score. Definitions live in a configuration file your team owns, so a new category needs no code change."],
+      ["Input","Text, PDF, or image files. A category list with a short definition and two examples per category. Optional routing rules per category."],
+      ["Output","JSON per item: category, confidence score, routing decision, model identifier, token counts, and latency. Bulk runs return a summary file with counts per category and the review queue as a separate file."],
+      ["Model configuration","Qwen3.5 9B, 256K context, Standard identifier for interactive use and Flex-Batch identifier for bulk runs. GLM-5.3 Flash configuration included. Both configurations run through the same OpenAI compatible API."],
+      ["Cost basis","At 800 input tokens and 50 output tokens per item, about $0.15 per 1,000 items on Standard and about $0.07 per 1,000 on Flex-Batch, at rates dated 30 December 2026. Longer documents cost more. The cookbook counts tokens per item and reports the run total before you scale volume."],
+      ["Evaluation","An evaluation set structure and a scoring script are included. Label 200 or more of your own items and run the scorer. You get accuracy per category, plus where categories get confused with each other. Review volume at each threshold is reported too. Prove runs the same evaluation with our team and returns a written report."],
+      ["Limits","Classification quality depends on category definitions and example quality. Overlapping categories produce low confidence scores by design and belong in review until definitions are tightened. The cookbook does not train or fine tune a model, and it does not write back to your systems. Integration is part of the accelerator scope."],
+      ["Deployment","Serverless for evaluation and variable volume. Flex-Batch for scheduled bulk runs. Dedicated endpoint where volume is steady or latency must be predictable. The application code does not change between modes."]
+    ]
+  }
+};
+
+var INFO = {
+  status:["Status","A public status page carries endpoint health and incident history. Incidents are posted there first, with updates as facts change. Post incident notes state cause and corrective action in plain terms."],
+  changelog:["Changelog","The changelog lists model additions, price changes and deprecations with dates. Model identifiers are pinned to served configurations, and configuration changes are announced there with successor models and migration guidance."],
+  security:["Security","Your data is not used to train models. Zero data retention is available on eligible models and modes, shown per model in the catalogue. Security summarises data handling, ZDR eligibility and access controls. No certifications are claimed that we do not hold."],
+  legal:["Legal","Legal carries terms, privacy and the data processing agreement. Region, subprocessors and the retention terms for the models you use are confirmed in your agreement before production data moves."]
+};
+</script>
+
+<script>
+function el(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+/* hero mode switch */
+function renderHeroModels(mode){
+  el("hero-model-rows").innerHTML = HERO_MODELS.map(function(m){
+    return "<tr><td>"+esc(m.name)+"</td><td>"+esc(m.ctx)+"</td><td>"+esc(m[mode])+"</td></tr>";
+  }).join("");
+}
+renderHeroModels("standard");
+document.querySelectorAll(".mode-switch button").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll(".mode-switch button").forEach(function(b){ b.classList.remove("on"); });
+    btn.classList.add("on");
+    var tbody = el("hero-model-rows");
+    tbody.style.opacity = "0.25";
+    setTimeout(function(){ renderHeroModels(btn.getAttribute("data-mode")); tbody.style.opacity = "1"; }, 120);
+  });
+});
+
+/* home: ladder, accelerators, platform, trust, faq */
+el("ladder").innerHTML = LADDER.map(function(r){
+  return '<article class="rung"><h3>'+esc(r.t)+'</h3><p>'+esc(r.p)+'</p>'
+    + '<div class="card-cta"><a class="textlink" href="#'+r.cta+'" data-nav="'+r.cta+'">'+esc(r.ctaLabel)+' &rarr;</a></div></article>';
+}).join("");
+
+el("accelerator-cards").innerHTML = ACCELERATORS.map(function(a){
+  return '<article class="card"><p class="label">Business Solution Accelerator</p><h3>'+esc(a.t)+'</h3><p>'+esc(a.p)+'</p>'
+    + '<p class="included-label">Included</p><ul class="included">'
+    + a.inc.map(function(i){ return "<li>"+esc(i)+"</li>"; }).join("")
+    + '</ul><div class="card-cta"><a class="textlink" href="#book" data-nav="book">Book a call &rarr;</a></div></article>';
+}).join("");
+
+function specHTML(items){
+  return items.map(function(it){
+    return '<div class="spec-item"><h3>'+esc(it[0])+'</h3><p>'+esc(it[1])+'</p></div>';
+  }).join("");
+}
+el("platform-grid").innerHTML = specHTML(PLATFORM);
+el("trust-grid").innerHTML = specHTML(TRUST);
+
+function faqHTML(items){
+  return items.map(function(it){
+    return "<details><summary>"+esc(it[0])+"</summary><p>"+esc(it[1])+"</p></details>";
+  }).join("");
+}
+el("home-faq").innerHTML = faqHTML(HOME_FAQ);
+el("pricing-faq").innerHTML = faqHTML(PRICING_FAQ);
+
+/* cookbook cards */
+function cookbookCard(c){
+  return '<article class="card" data-cat="'+esc(c.cat)+'" data-modes="'+c.modes.join(" ")+'">'
+    + '<p class="label">'+esc(c.label)+'</p><h3>'+esc(c.t)+'</h3><p>'+esc(c.outcome)+'</p>'
+    + '<div class="facts-list">'
+    + '<div><b>Input</b>'+esc(c.input)+'</div>'
+    + '<div><b>Output</b>'+esc(c.output)+'</div>'
+    + '<div><b>Model configuration</b>'+esc(c.model)+'</div>'
+    + '<div><b>Cost basis</b>'+esc(c.cost)+'</div>'
+    + '</div>'
+    + '<div class="card-cta"><a class="textlink" href="#cookbook-'+c.id+'" data-cookbook="'+c.id+'">View cookbook &rarr;</a></div></article>';
+}
+el("home-cookbooks").innerHTML = COOKBOOKS.slice(0,3).map(cookbookCard).join("");
+el("cookbook-cards").innerHTML = COOKBOOKS.map(cookbookCard).join("");
+
+var CB_FILTERS = [["all","All"],["Classification","Classification"],["Extraction","Extraction"],["Support","Support"],
+  ["Conversation","Conversation"],["Search","Search"],["Code","Code"],
+  ["serverless","Serverless"],["flex","Flex-Batch"],["dedicated","Dedicated"]];
+el("cookbook-filters").innerHTML = CB_FILTERS.map(function(f,i){
+  return '<button data-cbfilter="'+f[0]+'"'+(i===0?' class="on"':'')+'>'+f[1]+'</button>';
+}).join("");
+document.querySelectorAll("[data-cbfilter]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll("[data-cbfilter]").forEach(function(b){ b.classList.remove("on"); });
+    btn.classList.add("on");
+    var f = btn.getAttribute("data-cbfilter");
+    document.querySelectorAll("#cookbook-cards .card").forEach(function(card){
+      var show = f === "all" || card.getAttribute("data-cat") === f
+        || card.getAttribute("data-modes").split(" ").indexOf(f) !== -1;
+      card.style.display = show ? "" : "none";
+    });
+  });
+});
+
+/* cookbook detail */
+function populateCookbook(id){
+  var c = null;
+  COOKBOOKS.forEach(function(x){ if (x.id === id) c = x; });
+  if (!c) c = COOKBOOKS[0];
+  el("detail-crumb").textContent = c.t;
+  el("detail-label").textContent = c.label;
+  el("detail-title").textContent = c.t;
+  var extra = DETAIL_EXTRA[c.id];
+  el("detail-lead").textContent = extra ? extra.lead : c.outcome;
+  var sections = extra ? extra.sections : [
+    ["What it does", c.outcome],
+    ["Input", c.input],
+    ["Output", c.output],
+    ["Model configuration", c.model],
+    ["Cost basis", c.cost + " Rates dated 30 December 2026."]
+  ];
+  el("detail-body").innerHTML = sections.map(function(s){
+    return '<div class="spec-item"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></div>';
+  }).join("");
+}
+function openCookbook(id){
+  populateCookbook(id);
+  show("cookbook-detail");
+}
+populateCookbook("classification");
+document.addEventListener("click", function(e){
+  var t = e.target.closest("[data-cookbook]");
+  if (t){ e.preventDefault(); history.replaceState(null,"","#cookbook-"+t.getAttribute("data-cookbook")); openCookbook(t.getAttribute("data-cookbook")); }
+});
+
+/* studio */
+el("studio-engagements").innerHTML = STUDIO.map(function(s){
+  return '<article class="engagement"><div><h3>'+esc(s.t)+'</h3>'
+    + '<a class="textlink" href="#book" data-nav="book">Book a call &rarr;</a></div>'
+    + '<div class="cols">'
+    + '<div><b>Scope</b><p>'+esc(s.scope)+'</p></div>'
+    + '<div><b>Inputs from you</b><p>'+esc(s.inputs)+'</p></div>'
+    + '<div><b>Deliverables</b><p>'+esc(s.deliv)+'</p></div>'
+    + '<div><b>Timeline</b><p>'+esc(s.time)+'</p></div>'
+    + '</div></article>';
+}).join("");
+
+/* models table + filters */
+var MODEL_FILTERS = [["all","All roles"],["reasoning","Reasoning"],["coding","Coding"],["vision","Vision"],
+  ["embeddings","Embeddings and rerank"],["speech","Speech"],["image","Image"],
+  ["serverless","Serverless"],["dedicated","Dedicated"],["zdr","ZDR eligible"]];
+el("model-filters").innerHTML = MODEL_FILTERS.map(function(f,i){
+  return '<button data-mfilter="'+f[0]+'"'+(i===0?' class="on"':'')+'>'+f[1]+'</button>';
+}).join("");
+
+function modelMatches(m, f){
+  if (f === "all") return true;
+  if (f === "serverless") return m[4].indexOf("Serverless") !== -1;
+  if (f === "dedicated") return m[4].indexOf("dedicated") !== -1;
+  if (f === "zdr") return m[8].indexOf("ZDR eligible") !== -1;
+  return m[10].indexOf(f) !== -1;
+}
+function renderModels(f){
+  var rows = MODELS.filter(function(m){ return modelMatches(m, f); });
+  el("model-rows").innerHTML = rows.map(function(m){
+    return "<tr><td>"+esc(m[0])+'</td><td class="model-name">'+esc(m[1])+"</td><td>"+esc(m[2])+"</td><td>"+esc(m[3])
+      +"</td><td>"+esc(m[4])+'</td><td class="num">'+esc(m[5])+'</td><td class="num">'+esc(m[6])
+      +'</td><td class="num">'+esc(m[7])+"</td><td>"+esc(m[8])+"</td></tr>";
+  }).join("");
+  el("model-count").textContent = rows.length + (rows.length === 1 ? " model shown." : " models shown.")
+    + " Your data is never used to train models. ZDR eligibility is shown per model.";
+}
+renderModels("all");
+document.querySelectorAll("[data-mfilter]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll("[data-mfilter]").forEach(function(b){ b.classList.remove("on"); });
+    btn.classList.add("on");
+    renderModels(btn.getAttribute("data-mfilter"));
+  });
+});
+el("model-notes").innerHTML = MODEL_NOTES.map(function(n){ return "<li>"+esc(n)+"</li>"; }).join("");
+
+/* pricing: offers, modes, grouped rates */
+el("offer-cards").innerHTML = OFFERS.map(function(o){
+  return '<article class="card"><h3 style="font-size:18px">'+esc(o.t)+'</h3><p>'+esc(o.p)+'</p>'
+    + '<div class="facts-list">'
+    + o.facts.map(function(f){ return "<div><b>"+esc(f[0])+"</b>"+esc(f[1])+"</div>"; }).join("")
+    + '</div><div class="card-cta"><a class="textlink" href="#'+o.cta+'" data-nav="'+o.cta+'">'+esc(o.ctaLabel)+' &rarr;</a></div></article>';
+}).join("");
+
+el("mode-rows").innerHTML = MODE_ROWS.map(function(r){
+  return "<tr>"+r.map(function(c){ return "<td>"+esc(c)+"</td>"; }).join("")+"</tr>";
+}).join("");
+
+var GROUPS = ["Reasoning","Coding and agents","General and fast","Vision and documents","Embeddings, rerank, speech and image"];
+el("pricing-filters").innerHTML = [["all","All groups"]].concat(GROUPS.map(function(g){ return [g,g]; }))
+  .map(function(f,i){ return '<button data-pfilter="'+esc(f[0])+'"'+(i===0?' class="on"':'')+'>'+esc(f[1])+'</button>'; }).join("");
+
+function renderPricing(group){
+  var html = "";
+  GROUPS.forEach(function(g){
+    if (group !== "all" && group !== g) return;
+    var rows = MODELS.filter(function(m){ return m[9] === g; });
+    if (!rows.length) return;
+    html += '<tr class="group-row"><td colspan="5">'+esc(g)+"</td></tr>";
+    html += rows.map(function(m){
+      return '<tr><td class="model-name">'+esc(m[1])+'<span class="sub">'+esc(m[0])+"</span></td><td>"+esc(m[2])
+        +'</td><td class="num">'+esc(m[5])+'</td><td class="num">'+esc(m[6])+'</td><td class="num">'+esc(m[7])+"</td></tr>";
+    }).join("");
+  });
+  el("pricing-rows").innerHTML = html;
+}
+renderPricing("all");
+document.querySelectorAll("[data-pfilter]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll("[data-pfilter]").forEach(function(b){ b.classList.remove("on"); });
+    btn.classList.add("on");
+    renderPricing(btn.getAttribute("data-pfilter"));
+  });
+});
+
+/* cost estimator */
+var estModels = MODELS.filter(function(m){ return m[11] !== null; });
+el("est-model").innerHTML = estModels.map(function(m,i){
+  return '<option value="'+i+'">'+esc(m[1])+" ("+esc(m[5])+" / "+esc(m[7])+" per 1M tokens)</option>";
+}).join("");
+el("est-model").value = "4";
+function money(n){ return "$" + n.toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2}); }
+function runEstimator(){
+  var m = estModels[Number(el("est-model").value)] || estModels[0];
+  var inM = Math.max(0, Number(el("est-input").value) || 0);
+  var outM = Math.max(0, Number(el("est-output").value) || 0);
+  var cachedPct = Math.min(100, Math.max(0, Number(el("est-cached").value) || 0));
+  var flexPct = Math.min(100, Math.max(0, Number(el("est-flex").value) || 0));
+  var cachedRate = m[12];
+  el("est-cached-help").textContent = cachedRate === null
+    ? "No cached input rate is published for " + m[1] + ", so cached share is priced at the full input rate."
+    : "Cached input on " + m[1] + " is " + m[6] + " per 1M tokens, against " + m[5] + " for uncached input.";
+  var effCached = cachedRate === null ? m[11] : cachedRate;
+  var inputCost = inM * ((100 - cachedPct) / 100) * m[11] + inM * (cachedPct / 100) * effCached;
+  var outputCost = outM * m[13];
+  var standardTotal = inputCost + outputCost;
+  var flexSaving = standardTotal * (flexPct / 100) * 0.5;
+  var total = standardTotal - flexSaving;
+  el("est-total").textContent = money(total);
+  el("est-summary").textContent = m[1] + " at Standard rates dated 30 December 2026, with "
+    + cachedPct + "% cached input and " + flexPct + "% of volume on Flex-Batch.";
+  var lines = [
+    ["Uncached input: " + (inM * (100 - cachedPct) / 100).toFixed(2) + "M tokens at " + m[5], money(inM * ((100 - cachedPct) / 100) * m[11])],
+    ["Cached input: " + (inM * cachedPct / 100).toFixed(2) + "M tokens at " + (cachedRate === null ? m[5] + " (no cached rate published)" : m[6]), money(inM * (cachedPct / 100) * effCached)],
+    ["Output: " + outM.toFixed(2) + "M tokens at " + m[7], money(outputCost)],
+    ["Standard total", money(standardTotal)],
+    ["Flex-Batch saving on " + flexPct + "% of volume at 50% of Standard", "-" + money(flexSaving)],
+    ["Estimated monthly total", money(total)]
+  ];
+  el("est-lines").innerHTML = lines.map(function(l){
+    return "<tr><td>"+esc(l[0])+"</td><td>"+esc(l[1])+"</td></tr>";
+  }).join("");
+}
+["est-model","est-input","est-output","est-cached","est-flex"].forEach(function(id){
+  el(id).addEventListener("input", runEstimator);
+  el(id).addEventListener("change", runEstimator);
+});
+runEstimator();
+
+/* docs */
+el("doc-grid").innerHTML = DOCS.map(function(d){
+  return '<article class="doc-item"><h3>'+esc(d[0])+'</h3><p>'+esc(d[1])+'</p>'
+    + '<a class="textlink" href="#docs" data-nav="docs">'+esc(d[2])+' &rarr;</a></article>';
+}).join("");
+
+/* routing */
+var VIEWS = ["home","cookbooks","cookbook-detail","studio","models","pricing","docs","request","book"];
+function show(view){
+  if (VIEWS.indexOf(view) === -1) view = "home";
+  VIEWS.forEach(function(v){ el("view-"+v).classList.toggle("on", v === view); });
+  document.querySelectorAll(".nav nav a[data-nav]").forEach(function(a){
+    var n = a.getAttribute("data-nav");
+    a.classList.toggle("active", n === view || (view === "cookbook-detail" && n === "cookbooks"));
+  });
+  el("mobile-menu").classList.remove("on");
+  el("menu-btn").setAttribute("aria-expanded","false");
+  window.scrollTo(0,0);
+  observeReveals();
+}
+document.addEventListener("click", function(e){
+  var t = e.target.closest("[data-nav]");
+  if (t){
+    e.preventDefault();
+    el("info-modal").classList.remove("on");
+    var v = t.getAttribute("data-nav");
+    history.replaceState(null,"","#"+v);
+    show(v);
+  }
+});
+function routeFromHash(){
+  var h = location.hash.slice(1);
+  if (h.indexOf("cookbook-") === 0){ openCookbook(h.slice(9)); return; }
+  show(h || "home");
+}
+window.addEventListener("hashchange", routeFromHash);
+
+/* mobile menu */
+el("menu-btn").addEventListener("click", function(){
+  var menu = el("mobile-menu");
+  var on = menu.classList.toggle("on");
+  el("menu-btn").setAttribute("aria-expanded", on ? "true" : "false");
+});
+
+/* footer info modal */
+document.addEventListener("click", function(e){
+  var t = e.target.closest("[data-info]");
+  if (!t) return;
+  e.preventDefault();
+  var info = INFO[t.getAttribute("data-info")];
+  if (!info) return;
+  el("info-title").textContent = info[0];
+  el("info-body").textContent = info[1];
+  el("info-modal").classList.add("on");
+  el("info-close").focus();
+});
+el("info-close").addEventListener("click", function(){ el("info-modal").classList.remove("on"); });
+el("info-modal").addEventListener("click", function(e){
+  if (e.target === el("info-modal")) el("info-modal").classList.remove("on");
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape") el("info-modal").classList.remove("on");
+});
+
+/* forms: mock only, nothing is sent or stored */
+function wireForm(formId, confirmId){
+  el(formId).addEventListener("submit", function(e){
+    e.preventDefault();
+    el(formId).style.display = "none";
+    var c = el(confirmId);
+    c.classList.add("on");
+    c.scrollIntoView({block:"start"});
+  });
+}
+wireForm("request-form","request-confirmation");
+wireForm("book-form","book-confirmation");
+
+/* section reveal, once */
+var revealObserver = null;
+function observeReveals(){
+  var items = document.querySelectorAll(".view.on .reveal:not(.in)");
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    items.forEach(function(i){ i.classList.add("in"); });
+    return;
+  }
+  if (!revealObserver){
+    revealObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); revealObserver.unobserve(en.target); }
+      });
+    }, {threshold: 0.08});
+  }
+  items.forEach(function(i){ revealObserver.observe(i); });
+}
+routeFromHash();
+</script>
+</body>
+</html>

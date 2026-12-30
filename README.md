@@ -2,11 +2,22 @@
 
 Public name **Collegium Machina Labs** (Human decision 2026-12-18); "Argus" stays the internal code name in repos and code.
 
-The Collegium Machina Labs company page (company, how we work, team) and the cookbook gallery, published as **NeoCloudz Token Factory Cookbooks, built by Collegium Machina Labs**. Next.js, exported as a static site for GitHub Pages. Nothing on the site calls a live model.
+The CM Labs mock site lives in `site/` and is deployed to GitHub Pages by `.github/workflows/deploy.yml`. The Next.js cookbook gallery in `app/` (NeoCloudz Token Factory Cookbooks, built by Collegium Machina Labs) is kept in the repo but is **not** what deploys. Nothing on the site calls a live model.
 
-Status: **private preview, not published.** Publishing is the Human's action at G4.
+Status: **private preview.** `cmlabs.harishparam.com` is gated by Cloudflare Access (email one-time code, 24 hour session, owner only). The page carries noindex. See [HOSTING.md](HOSTING.md).
 
-## Pages
+## Where things live
+
+| Path | What it is |
+|---|---|
+| `site/` | The CM Labs mock site: `index.html` (noindex included), `CNAME`, `robots.txt`. This is what the Pages workflow publishes. |
+| `docs/cmlabs/` | Premise package and site copy, dated 2026-12-30. |
+| `.github/workflows/deploy.yml` | Publishes `site/` to GitHub Pages on push to `main`. |
+| `app/` | The Next.js cookbook gallery (not deployed by the workflow above). |
+
+The mock's rates are gathered market rates dated 30 December 2026. They are to be replaced with NeoCloudz actuals before any public launch.
+
+## Pages (cookbook gallery, `app/`)
 
 | Path | What it is |
 |---|---|
